@@ -1,0 +1,89 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# C extensions
+*.obj
+*.o
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Datasets & Large Raw Data (Exclude all image data and large archives)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+*.zip
+*.tar.gz
+*.tar
+*.h5
+*.hdf5
+
+# Explicitly preserve dataset split metadata (CSVs and JSON)
+!data/splits/
+!data/splits/*.csv
+!data/splits/*.json
+!data/splits/.gitkeep
+
+# Model Checkpoints & Weights
+# Ignore intermediate and experimental models
+checkpoints/cnn/*
+checkpoints/class_imbalance/*
+checkpoints/vit/*
+!checkpoints/vit/original/
+!checkpoints/vit/original/best_model.pth
+!checkpoints/**/.gitkeep
+*.pt
+*.pth
+!checkpoints/vit/original/best_model.pth
+*.onnx
+*.bin
+*.ckpt
+
+# SQLite Databases & Local Storage
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & Temporary files
+logs/
+*.log
+*.tmp
+*.bak
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE & Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Environment variables & secrets
+.env
+.env.*
+*.key
+*.pem

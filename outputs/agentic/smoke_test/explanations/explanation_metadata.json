@@ -1,0 +1,320 @@
+{
+  "agent": "ExplainabilityAgent",
+  "method": "Attention Rollout",
+  "model_architecture": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "checkpoint_path": "checkpoints\\vit\\original\\best_model.pth",
+  "records": {
+    "014508ccb9cb": {
+      "image_id": "014508ccb9cb",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.9962,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\014508ccb9cb\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\014508ccb9cb\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\014508ccb9cb\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\014508ccb9cb\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.27672743797302246
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "06024377d573": {
+      "image_id": "06024377d573",
+      "predicted_grade": 2,
+      "predicted_grade_label": "Moderate NPDR",
+      "confidence": 87.2838,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\06024377d573\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\06024377d573\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\06024377d573\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\06024377d573\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.10366786271333694
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "12e6e66c80a7": {
+      "image_id": "12e6e66c80a7",
+      "predicted_grade": 2,
+      "predicted_grade_label": "Moderate NPDR",
+      "confidence": 88.7057,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\12e6e66c80a7\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\12e6e66c80a7\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\12e6e66c80a7\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\12e6e66c80a7\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.11061444878578186
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "188a9323be03": {
+      "image_id": "188a9323be03",
+      "predicted_grade": 2,
+      "predicted_grade_label": "Moderate NPDR",
+      "confidence": 76.4096,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\188a9323be03\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\188a9323be03\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\188a9323be03\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\188a9323be03\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.0904962420463562
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "1dbdc32c17db": {
+      "image_id": "1dbdc32c17db",
+      "predicted_grade": 2,
+      "predicted_grade_label": "Moderate NPDR",
+      "confidence": 96.318,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\1dbdc32c17db\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\1dbdc32c17db\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\1dbdc32c17db\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\1dbdc32c17db\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.10003246366977692
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "01d9477b1171": {
+      "image_id": "01d9477b1171",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.9971,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\01d9477b1171\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\01d9477b1171\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\01d9477b1171\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\01d9477b1171\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.26684027910232544
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "04aef84a2cc1": {
+      "image_id": "04aef84a2cc1",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.9979,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\04aef84a2cc1\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\04aef84a2cc1\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\04aef84a2cc1\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\04aef84a2cc1\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3172803521156311
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "050bb1eafa76": {
+      "image_id": "050bb1eafa76",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.9953,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\050bb1eafa76\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\050bb1eafa76\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\050bb1eafa76\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\050bb1eafa76\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.30544209480285645
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "005b95c28852": {
+      "image_id": "005b95c28852",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.825,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\005b95c28852\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\005b95c28852\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\005b95c28852\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\005b95c28852\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.19517232477664948
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "0151781fe50b": {
+      "image_id": "0151781fe50b",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.7621,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\0151781fe50b\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\0151781fe50b\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\0151781fe50b\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\0151781fe50b\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3492579460144043
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "022f820027b8": {
+      "image_id": "022f820027b8",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.9976,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\022f820027b8\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\022f820027b8\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\022f820027b8\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\022f820027b8\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3458203673362732
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "06586082a24d": {
+      "image_id": "06586082a24d",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.9977,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\06586082a24d\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\06586082a24d\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\06586082a24d\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\06586082a24d\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.25555625557899475
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    },
+    "0709652336e2": {
+      "image_id": "0709652336e2",
+      "predicted_grade": 0,
+      "predicted_grade_label": "No DR",
+      "confidence": 99.9805,
+      "saved_files": {
+        "original": "outputs\\agentic\\smoke_test\\explanations\\individual\\0709652336e2\\original.png",
+        "attention_map": "outputs\\agentic\\smoke_test\\explanations\\individual\\0709652336e2\\attention_map.png",
+        "heatmap": "outputs\\agentic\\smoke_test\\explanations\\individual\\0709652336e2\\heatmap.png",
+        "overlay": "outputs\\agentic\\smoke_test\\explanations\\individual\\0709652336e2\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.33554917573928833
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    }
+  }
+}

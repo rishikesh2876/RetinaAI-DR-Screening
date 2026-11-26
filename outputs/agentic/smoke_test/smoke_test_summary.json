@@ -1,0 +1,688 @@
+{
+  "milestone": "Milestone 7.6 Phase 2",
+  "description": "Real-Image End-to-End Smoke Test",
+  "timestamp": "2026-11-26T14:57:06Z",
+  "device": "GPU: NVIDIA GeForce RTX 4050 Laptop GPU",
+  "total_images": 13,
+  "total_completed": 13,
+  "total_runtime_seconds": 3.3379,
+  "average_runtime_per_image_seconds": 0.2568,
+  "quality_counts": {
+    "BORDERLINE": 1,
+    "PASS": 12
+  },
+  "classification_counts": {
+    "SUCCESS": 13,
+    "FAILED": 0,
+    "SKIPPED": 0
+  },
+  "explainability_counts": {
+    "SUCCESS": 13,
+    "FAILED": 0,
+    "SKIPPED": 0
+  },
+  "report_persistence_counts": {
+    "SUCCESS": 13,
+    "FAILED": 0
+  },
+  "workflow_status_counts": {
+    "SUCCESS_WITH_WARNINGS": 1,
+    "SUCCESS": 12
+  },
+  "results": [
+    {
+      "index": 1,
+      "image_id": "014508ccb9cb",
+      "image_path": "data\\raw\\train_images\\014508ccb9cb.png",
+      "workflow_id": "wf_20261126_145703_4710e286",
+      "workflow_status": "SUCCESS_WITH_WARNINGS",
+      "duration_seconds": 0.376,
+      "quality": {
+        "overall_status": "BORDERLINE",
+        "blur_variance": 24.6841,
+        "mean_retinal_intensity": 57.9625,
+        "quality_warnings": [
+          "Borderline blur detected (variance: 24.68 in [5.0, 25.0]). Diagnostic confidence may be reduced."
+        ]
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 100.0,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.999962,
+          "Grade 1 (Mild NPDR)": 3.5e-05,
+          "Grade 2 (Moderate NPDR)": 2e-06,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\014508ccb9cb\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\014508ccb9cb\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED_WITH_WARNINGS",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\014508ccb9cb_rep_20261126_145703_35a7c19b.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\014508ccb9cb_rep_20261126_145703_35a7c19b.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [
+        "Borderline blur detected (variance: 24.68 in [5.0, 25.0]). Diagnostic confidence may be reduced."
+      ],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - BORDERLINE",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED_WITH_WARNINGS"
+      ]
+    },
+    {
+      "index": 2,
+      "image_id": "06024377d573",
+      "image_path": "data\\raw\\train_images\\06024377d573.png",
+      "workflow_id": "wf_20261126_145703_f2255eb3",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.1179,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 36.9347,
+        "mean_retinal_intensity": 83.0283,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 2,
+        "predicted_grade_label": "Moderate NPDR",
+        "confidence": 87.28,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.0,
+          "Grade 1 (Mild NPDR)": 0.030389,
+          "Grade 2 (Moderate NPDR)": 0.872838,
+          "Grade 3 (Severe NPDR)": 0.088609,
+          "Grade 4 (Proliferative DR)": 0.008163
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\06024377d573\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\06024377d573\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\06024377d573_rep_20261126_145704_31ca5c42.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\06024377d573_rep_20261126_145704_31ca5c42.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 3,
+      "image_id": "12e6e66c80a7",
+      "image_path": "data\\raw\\train_images\\12e6e66c80a7.png",
+      "workflow_id": "wf_20261126_145704_fcc341c5",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.1278,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 53.3145,
+        "mean_retinal_intensity": 88.7709,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 2,
+        "predicted_grade_label": "Moderate NPDR",
+        "confidence": 88.71,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 1.4e-05,
+          "Grade 1 (Mild NPDR)": 0.06528,
+          "Grade 2 (Moderate NPDR)": 0.887057,
+          "Grade 3 (Severe NPDR)": 0.046425,
+          "Grade 4 (Proliferative DR)": 0.001224
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\12e6e66c80a7\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\12e6e66c80a7\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\12e6e66c80a7_rep_20261126_145704_c246d384.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\12e6e66c80a7_rep_20261126_145704_c246d384.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 4,
+      "image_id": "188a9323be03",
+      "image_path": "data\\raw\\train_images\\188a9323be03.png",
+      "workflow_id": "wf_20261126_145704_af76c00b",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.1153,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 74.4602,
+        "mean_retinal_intensity": 117.8993,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 2,
+        "predicted_grade_label": "Moderate NPDR",
+        "confidence": 76.41,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.0,
+          "Grade 1 (Mild NPDR)": 0.004624,
+          "Grade 2 (Moderate NPDR)": 0.764096,
+          "Grade 3 (Severe NPDR)": 0.230579,
+          "Grade 4 (Proliferative DR)": 0.000701
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\188a9323be03\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\188a9323be03\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\188a9323be03_rep_20261126_145704_e7a68cb9.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\188a9323be03_rep_20261126_145704_e7a68cb9.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 5,
+      "image_id": "1dbdc32c17db",
+      "image_path": "data\\raw\\train_images\\1dbdc32c17db.png",
+      "workflow_id": "wf_20261126_145704_96abcaaf",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.1245,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 36.0247,
+        "mean_retinal_intensity": 94.5502,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 2,
+        "predicted_grade_label": "Moderate NPDR",
+        "confidence": 96.32,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 3.5e-05,
+          "Grade 1 (Mild NPDR)": 0.014437,
+          "Grade 2 (Moderate NPDR)": 0.96318,
+          "Grade 3 (Severe NPDR)": 0.02193,
+          "Grade 4 (Proliferative DR)": 0.000418
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\1dbdc32c17db\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\1dbdc32c17db\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\1dbdc32c17db_rep_20261126_145704_d18656b6.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\1dbdc32c17db_rep_20261126_145704_d18656b6.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 6,
+      "image_id": "01d9477b1171",
+      "image_path": "data\\raw\\train_images\\01d9477b1171.png",
+      "workflow_id": "wf_20261126_145704_c935ec7d",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.1273,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 95.8184,
+        "mean_retinal_intensity": 90.7057,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 100.0,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.999971,
+          "Grade 1 (Mild NPDR)": 2.8e-05,
+          "Grade 2 (Moderate NPDR)": 1e-06,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\01d9477b1171\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\01d9477b1171\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\01d9477b1171_rep_20261126_145704_0ca209c3.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\01d9477b1171_rep_20261126_145704_0ca209c3.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 7,
+      "image_id": "04aef84a2cc1",
+      "image_path": "data\\raw\\train_images\\04aef84a2cc1.png",
+      "workflow_id": "wf_20261126_145704_815aaea2",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.1311,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 73.9688,
+        "mean_retinal_intensity": 88.2607,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 100.0,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.999979,
+          "Grade 1 (Mild NPDR)": 2e-05,
+          "Grade 2 (Moderate NPDR)": 0.0,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\04aef84a2cc1\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\04aef84a2cc1\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\04aef84a2cc1_rep_20261126_145704_a5451b4c.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\04aef84a2cc1_rep_20261126_145704_a5451b4c.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 8,
+      "image_id": "050bb1eafa76",
+      "image_path": "data\\raw\\train_images\\050bb1eafa76.png",
+      "workflow_id": "wf_20261126_145704_f6435763",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.1379,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 98.9716,
+        "mean_retinal_intensity": 100.1688,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 100.0,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.999953,
+          "Grade 1 (Mild NPDR)": 4.6e-05,
+          "Grade 2 (Moderate NPDR)": 1e-06,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\050bb1eafa76\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\050bb1eafa76\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\050bb1eafa76_rep_20261126_145704_e7e71a12.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\050bb1eafa76_rep_20261126_145704_e7e71a12.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 9,
+      "image_id": "005b95c28852",
+      "image_path": "data\\raw\\train_images\\005b95c28852.png",
+      "workflow_id": "wf_20261126_145704_eca3ddd7",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.4469,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 55.6507,
+        "mean_retinal_intensity": 47.6841,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 99.83,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.99825,
+          "Grade 1 (Mild NPDR)": 0.001109,
+          "Grade 2 (Moderate NPDR)": 0.000619,
+          "Grade 3 (Severe NPDR)": 1.5e-05,
+          "Grade 4 (Proliferative DR)": 7e-06
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\005b95c28852\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\005b95c28852\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\005b95c28852_rep_20261126_145705_63690d9f.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\005b95c28852_rep_20261126_145705_63690d9f.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 10,
+      "image_id": "0151781fe50b",
+      "image_path": "data\\raw\\train_images\\0151781fe50b.png",
+      "workflow_id": "wf_20261126_145705_b957ce68",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.4163,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 115.0904,
+        "mean_retinal_intensity": 118.7434,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 99.76,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.997621,
+          "Grade 1 (Mild NPDR)": 0.002341,
+          "Grade 2 (Moderate NPDR)": 3.7e-05,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\0151781fe50b\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\0151781fe50b\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\0151781fe50b_rep_20261126_145705_a091575d.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\0151781fe50b_rep_20261126_145705_a091575d.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 11,
+      "image_id": "022f820027b8",
+      "image_path": "data\\raw\\train_images\\022f820027b8.png",
+      "workflow_id": "wf_20261126_145705_e4f5dbf5",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.3988,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 158.0593,
+        "mean_retinal_intensity": 109.5885,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 100.0,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.999976,
+          "Grade 1 (Mild NPDR)": 2.3e-05,
+          "Grade 2 (Moderate NPDR)": 1e-06,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\022f820027b8\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\022f820027b8\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\022f820027b8_rep_20261126_145706_8c1df903.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\022f820027b8_rep_20261126_145706_8c1df903.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 12,
+      "image_id": "06586082a24d",
+      "image_path": "data\\raw\\train_images\\06586082a24d.png",
+      "workflow_id": "wf_20261126_145706_2a7704ea",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.4115,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 108.3777,
+        "mean_retinal_intensity": 101.0975,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 100.0,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.999977,
+          "Grade 1 (Mild NPDR)": 2.1e-05,
+          "Grade 2 (Moderate NPDR)": 2e-06,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\06586082a24d\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\06586082a24d\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\06586082a24d_rep_20261126_145706_1fd9fec6.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\06586082a24d_rep_20261126_145706_1fd9fec6.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    },
+    {
+      "index": 13,
+      "image_id": "0709652336e2",
+      "image_path": "data\\raw\\train_images\\0709652336e2.png",
+      "workflow_id": "wf_20261126_145706_0fb96924",
+      "workflow_status": "SUCCESS",
+      "duration_seconds": 0.4047,
+      "quality": {
+        "overall_status": "PASS",
+        "blur_variance": 96.9623,
+        "mean_retinal_intensity": 97.951,
+        "quality_warnings": []
+      },
+      "classification": {
+        "executed": true,
+        "status": "SUCCESS",
+        "predicted_grade": 0,
+        "predicted_grade_label": "No DR",
+        "confidence": 99.98,
+        "class_probabilities": {
+          "Grade 0 (No DR)": 0.999805,
+          "Grade 1 (Mild NPDR)": 0.000193,
+          "Grade 2 (Moderate NPDR)": 2e-06,
+          "Grade 3 (Severe NPDR)": 0.0,
+          "Grade 4 (Proliferative DR)": 0.0
+        }
+      },
+      "explainability": {
+        "executed": true,
+        "status": "SUCCESS",
+        "attention_map_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\0709652336e2\\attention_map.png",
+        "overlay_path": "outputs\\agentic\\smoke_test\\explanations\\individual\\0709652336e2\\overlay.png"
+      },
+      "report": {
+        "succeeded": true,
+        "overall_status": "SCREENING_COMPLETED",
+        "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\0709652336e2_rep_20261126_145706_9e6df8ae.json",
+        "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\0709652336e2_rep_20261126_145706_9e6df8ae.md",
+        "json_exists": true,
+        "markdown_exists": true
+      },
+      "warnings": [],
+      "error_message": null,
+      "execution_trace": [
+        "1. Image Quality Agent: EXECUTED - PASS",
+        "2. DR Classification Agent: EXECUTED - SUCCESS",
+        "3. Explainability Agent: EXECUTED - SUCCESS",
+        "4. Screening Report Agent: EXECUTED - SCREENING_COMPLETED"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "report_id": "rep_20261126_140846_d1a23e4d",
+  "image_id": "synth_reject_004",
+  "created_at": "2026-11-26T14:08:46.945176+00:00",
+  "overall_status": "IMAGE_REJECTED",
+  "quality_assessment": {
+    "image_id": "synth_reject_004",
+    "blur_variance": 18.4,
+    "blur_status": "EXCESSIVE_BLUR",
+    "mean_retinal_intensity": 14.2,
+    "exposure_status": "SEVERELY_UNDEREXPOSED",
+    "overall_status": "REJECT",
+    "continue_automated_grading": false,
+    "quality_warnings": [
+      "Severe underexposure",
+      "Excessive blur"
+    ],
+    "rejection_reason": "Image illumination and sharpness below clinical threshold."
+  },
+  "classification_result": {
+    "image_id": "synth_reject_004",
+    "status": "BLOCKED_BY_QUALITY",
+    "predicted_grade": null,
+    "predicted_grade_label": null,
+    "confidence": null,
+    "class_probabilities": {},
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": null,
+    "device": "cpu",
+    "quality_status": null,
+    "quality_warnings": [],
+    "error_message": "Classification blocked due to failed image quality screening",
+    "predicted_label": null,
+    "confidence_score": null
+  },
+  "explainability_result": null,
+  "warnings": [
+    "Severe underexposure",
+    "Excessive blur"
+  ],
+  "limitations": [
+    "RetinaAI is an automated AI-assisted research and screening pipeline and does NOT provide a definitive clinical medical diagnosis or treatment plan.",
+    "Model confidence values represent softmax output probabilities of the neural network and do not signify clinical certainty or probability of disease progression.",
+    "Visual explanations generated via Attention Rollout highlight feature-attribution token flows across Transformer layers; they do NOT delineate or confirm pathological lesions (e.g., microaneurysms, hemorrhages, exudates).",
+    "Screening outcomes must be reviewed and verified by a licensed ophthalmologist, optometrist, or qualified eye care specialist."
+  ],
+  "json_path": null,
+  "markdown_path": null,
+  "error_message": "Image illumination and sharpness below clinical threshold.",
+  "classification": {
+    "image_id": "synth_reject_004",
+    "status": "BLOCKED_BY_QUALITY",
+    "predicted_grade": null,
+    "predicted_grade_label": null,
+    "confidence": null,
+    "class_probabilities": {},
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": null,
+    "device": "cpu",
+    "quality_status": null,
+    "quality_warnings": [],
+    "error_message": "Classification blocked due to failed image quality screening",
+    "predicted_label": null,
+    "confidence_score": null
+  },
+  "explanation": null,
+  "screening_status": "IMAGE_REJECTED",
+  "clinical_summary": ""
+}

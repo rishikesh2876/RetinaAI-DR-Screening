@@ -1,0 +1,65 @@
+# RetinaAI CNN Experiment Configurations
+# EfficientNet-B0 on APTOS 2019 Dataset (5 DR classes)
+
+common:
+  architecture: "efficientnet_b0"
+  pretrained: true
+  num_classes: 5
+  image_size: 224
+  batch_size: 8
+  weight_decay: 0.0001
+  random_seed: 42
+  mixed_precision: true
+  num_workers: 2
+  device: "cuda"
+
+experiments:
+  baseline:
+    name: "Exp1_Baseline_Frozen"
+    description: "Stage 1 feature extraction: Frozen backbone, train classifier head with standard cross entropy"
+    freeze_backbone: true
+    unfreeze_stage2: false
+    class_weighted: false
+    is_raw: false
+    learning_rate: 0.0005
+    epochs: 10
+    early_stopping_patience: 4
+
+  finetuned:
+    name: "Exp2_FineTuned_Full"
+    description: "Two-stage transfer learning: 3 epochs frozen warm-up + 17 epochs fine-tuning full backbone"
+    freeze_backbone: true
+    unfreeze_stage2: true
+    stage1_epochs: 3
+    stage2_epochs: 17
+    class_weighted: false
+    is_raw: false
+    stage1_lr: 0.0005
+    stage2_lr: 0.00003
+    early_stopping_patience: 6
+
+  class_weighted:
+    name: "Exp3_Class_Weighted"
+    description: "Two-stage transfer learning with balanced class-weighted Cross-Entropy Loss to address class imbalance"
+    freeze_backbone: true
+    unfreeze_stage2: true
+    stage1_epochs: 3
+    stage2_epochs: 17
+    class_weighted: true
+    is_raw: false
+    stage1_lr: 0.0005
+    stage2_lr: 0.00003
+    early_stopping_patience: 6
+
+  raw_comparison:
+    name: "Exp4_Raw_Images"
+    description: "Ablation study: Direct resizing of raw fundus images (without dark-border cropping) into 224x224"
+    freeze_backbone: true
+    unfreeze_stage2: true
+    stage1_epochs: 3
+    stage2_epochs: 17
+    class_weighted: true
+    is_raw: true
+    stage1_lr: 0.0005
+    stage2_lr: 0.00003
+    early_stopping_patience: 6

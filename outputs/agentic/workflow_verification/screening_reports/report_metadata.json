@@ -1,0 +1,42 @@
+{
+  "agent": "ScreeningReportAgent",
+  "updated_at": "2026-11-26T14:32:32.951455+00:00",
+  "reports": {
+    "rep_20261126_143232_00094e30": {
+      "report_id": "rep_20261126_143232_00094e30",
+      "image_id": "synthetic_gradient_001",
+      "created_at": "2026-11-26T14:32:32.950464+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 2,
+      "confidence": 88.5,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\workflow_verification\\screening_reports\\json\\synthetic_gradient_001_rep_20261126_143232_00094e30.json",
+      "markdown_path": "outputs\\agentic\\workflow_verification\\screening_reports\\markdown\\synthetic_gradient_001_rep_20261126_143232_00094e30.md"
+    },
+    "rep_20261126_143232_30120342": {
+      "report_id": "rep_20261126_143232_30120342",
+      "image_id": "synthetic_rejected_002",
+      "created_at": "2026-11-26T14:32:32.952124+00:00",
+      "overall_status": "IMAGE_REJECTED",
+      "predicted_grade": null,
+      "confidence": null,
+      "quality_status": "REJECT",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\workflow_verification\\screening_reports\\json\\synthetic_rejected_002_rep_20261126_143232_30120342.json",
+      "markdown_path": "outputs\\agentic\\workflow_verification\\screening_reports\\markdown\\synthetic_rejected_002_rep_20261126_143232_30120342.md"
+    },
+    "rep_20261126_143232_f1af835b": {
+      "report_id": "rep_20261126_143232_f1af835b",
+      "image_id": "synthetic_xai_fail_003",
+      "created_at": "2026-11-26T14:32:32.968202+00:00",
+      "overall_status": "CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE",
+      "predicted_grade": 1,
+      "confidence": 74.3,
+      "quality_status": "PASS",
+      "warnings_count": 1,
+      "json_path": "outputs\\agentic\\workflow_verification\\screening_reports\\json\\synthetic_xai_fail_003_rep_20261126_143232_f1af835b.json",
+      "markdown_path": "outputs\\agentic\\workflow_verification\\screening_reports\\markdown\\synthetic_xai_fail_003_rep_20261126_143232_f1af835b.md"
+    }
+  }
+}

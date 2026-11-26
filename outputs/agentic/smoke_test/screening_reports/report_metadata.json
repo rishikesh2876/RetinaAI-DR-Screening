@@ -1,0 +1,162 @@
+{
+  "agent": "ScreeningReportAgent",
+  "updated_at": "2026-11-26T14:57:03.926239+00:00",
+  "reports": {
+    "rep_20261126_145703_35a7c19b": {
+      "report_id": "rep_20261126_145703_35a7c19b",
+      "image_id": "014508ccb9cb",
+      "created_at": "2026-11-26T14:57:03.925104+00:00",
+      "overall_status": "SCREENING_COMPLETED_WITH_WARNINGS",
+      "predicted_grade": 0,
+      "confidence": 99.9962,
+      "quality_status": "BORDERLINE",
+      "warnings_count": 1,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\014508ccb9cb_rep_20261126_145703_35a7c19b.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\014508ccb9cb_rep_20261126_145703_35a7c19b.md"
+    },
+    "rep_20261126_145704_31ca5c42": {
+      "report_id": "rep_20261126_145704_31ca5c42",
+      "image_id": "06024377d573",
+      "created_at": "2026-11-26T14:57:04.035454+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 2,
+      "confidence": 87.2838,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\06024377d573_rep_20261126_145704_31ca5c42.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\06024377d573_rep_20261126_145704_31ca5c42.md"
+    },
+    "rep_20261126_145704_c246d384": {
+      "report_id": "rep_20261126_145704_c246d384",
+      "image_id": "12e6e66c80a7",
+      "created_at": "2026-11-26T14:57:04.155807+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 2,
+      "confidence": 88.7057,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\12e6e66c80a7_rep_20261126_145704_c246d384.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\12e6e66c80a7_rep_20261126_145704_c246d384.md"
+    },
+    "rep_20261126_145704_e7a68cb9": {
+      "report_id": "rep_20261126_145704_e7a68cb9",
+      "image_id": "188a9323be03",
+      "created_at": "2026-11-26T14:57:04.279476+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 2,
+      "confidence": 76.4096,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\188a9323be03_rep_20261126_145704_e7a68cb9.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\188a9323be03_rep_20261126_145704_e7a68cb9.md"
+    },
+    "rep_20261126_145704_d18656b6": {
+      "report_id": "rep_20261126_145704_d18656b6",
+      "image_id": "1dbdc32c17db",
+      "created_at": "2026-11-26T14:57:04.401954+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 2,
+      "confidence": 96.318,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\1dbdc32c17db_rep_20261126_145704_d18656b6.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\1dbdc32c17db_rep_20261126_145704_d18656b6.md"
+    },
+    "rep_20261126_145704_0ca209c3": {
+      "report_id": "rep_20261126_145704_0ca209c3",
+      "image_id": "01d9477b1171",
+      "created_at": "2026-11-26T14:57:04.530100+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.9971,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\01d9477b1171_rep_20261126_145704_0ca209c3.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\01d9477b1171_rep_20261126_145704_0ca209c3.md"
+    },
+    "rep_20261126_145704_a5451b4c": {
+      "report_id": "rep_20261126_145704_a5451b4c",
+      "image_id": "04aef84a2cc1",
+      "created_at": "2026-11-26T14:57:04.661733+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.9979,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\04aef84a2cc1_rep_20261126_145704_a5451b4c.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\04aef84a2cc1_rep_20261126_145704_a5451b4c.md"
+    },
+    "rep_20261126_145704_e7e71a12": {
+      "report_id": "rep_20261126_145704_e7e71a12",
+      "image_id": "050bb1eafa76",
+      "created_at": "2026-11-26T14:57:04.798339+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.9953,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\050bb1eafa76_rep_20261126_145704_e7e71a12.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\050bb1eafa76_rep_20261126_145704_e7e71a12.md"
+    },
+    "rep_20261126_145705_63690d9f": {
+      "report_id": "rep_20261126_145705_63690d9f",
+      "image_id": "005b95c28852",
+      "created_at": "2026-11-26T14:57:05.242526+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.825,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\005b95c28852_rep_20261126_145705_63690d9f.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\005b95c28852_rep_20261126_145705_63690d9f.md"
+    },
+    "rep_20261126_145705_a091575d": {
+      "report_id": "rep_20261126_145705_a091575d",
+      "image_id": "0151781fe50b",
+      "created_at": "2026-11-26T14:57:05.663186+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.7621,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\0151781fe50b_rep_20261126_145705_a091575d.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\0151781fe50b_rep_20261126_145705_a091575d.md"
+    },
+    "rep_20261126_145706_8c1df903": {
+      "report_id": "rep_20261126_145706_8c1df903",
+      "image_id": "022f820027b8",
+      "created_at": "2026-11-26T14:57:06.064082+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.9976,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\022f820027b8_rep_20261126_145706_8c1df903.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\022f820027b8_rep_20261126_145706_8c1df903.md"
+    },
+    "rep_20261126_145706_1fd9fec6": {
+      "report_id": "rep_20261126_145706_1fd9fec6",
+      "image_id": "06586082a24d",
+      "created_at": "2026-11-26T14:57:06.472471+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.9977,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\06586082a24d_rep_20261126_145706_1fd9fec6.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\06586082a24d_rep_20261126_145706_1fd9fec6.md"
+    },
+    "rep_20261126_145706_9e6df8ae": {
+      "report_id": "rep_20261126_145706_9e6df8ae",
+      "image_id": "0709652336e2",
+      "created_at": "2026-11-26T14:57:06.879428+00:00",
+      "overall_status": "SCREENING_COMPLETED",
+      "predicted_grade": 0,
+      "confidence": 99.9805,
+      "quality_status": "PASS",
+      "warnings_count": 0,
+      "json_path": "outputs\\agentic\\smoke_test\\screening_reports\\json\\0709652336e2_rep_20261126_145706_9e6df8ae.json",
+      "markdown_path": "outputs\\agentic\\smoke_test\\screening_reports\\markdown\\0709652336e2_rep_20261126_145706_9e6df8ae.md"
+    }
+  }
+}

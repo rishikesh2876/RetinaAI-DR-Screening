@@ -1,0 +1,62 @@
+{
+  "experiment_name": "ViT_Tiny_DDPM_Balanced",
+  "architecture": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "training_duration_seconds": 1244.67,
+  "peak_vram_mb": 373.47,
+  "best_epoch_metrics": {
+    "accuracy": 0.8327,
+    "quadratic_weighted_kappa": 0.8931,
+    "macro_precision": 0.7204,
+    "macro_recall": 0.6351,
+    "macro_f1": 0.6628,
+    "weighted_precision": 0.8257,
+    "weighted_recall": 0.8327,
+    "weighted_f1": 0.8222,
+    "total_samples": 550,
+    "classwise_metrics": {
+      "class_0_No DR": {
+        "grade": 0,
+        "class_name": "No DR",
+        "precision": 0.9712,
+        "recall": 0.9963,
+        "f1_score": 0.9836,
+        "support": 271
+      },
+      "class_1_Mild": {
+        "grade": 1,
+        "class_name": "Mild",
+        "precision": 0.6596,
+        "recall": 0.5536,
+        "f1_score": 0.6019,
+        "support": 56
+      },
+      "class_2_Moderate": {
+        "grade": 2,
+        "class_name": "Moderate",
+        "precision": 0.7127,
+        "recall": 0.86,
+        "f1_score": 0.7795,
+        "support": 150
+      },
+      "class_3_Severe": {
+        "grade": 3,
+        "class_name": "Severe",
+        "precision": 0.55,
+        "recall": 0.3793,
+        "f1_score": 0.449,
+        "support": 29
+      },
+      "class_4_Proliferative DR": {
+        "grade": 4,
+        "class_name": "Proliferative DR",
+        "precision": 0.7083,
+        "recall": 0.3864,
+        "f1_score": 0.5,
+        "support": 44
+      }
+    }
+  },
+  "best_val_loss": 0.4899,
+  "best_val_macro_f1": 0.6628,
+  "best_val_qwk": 0.8931
+}

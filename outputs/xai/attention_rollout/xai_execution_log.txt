@@ -1,0 +1,21 @@
+=== RETINAAI MILESTONE 6: ATTENTION ROLLOUT EXECUTION LOG ===
+Timestamp: 2026-11-26 16:12:38
+Model Checkpoint: D:\Academics\DL\RetinaAI_DR_Screening\checkpoints\vit\original\best_model.pth
+Inference Device: cuda
+Total Selected Test Images: 10
+
+[1/10] Image 005b95c28852: Grade 0 -> Pred 0 (Correct) | Confidence: 0.9983 | Time: 0.241s
+[2/10] Image 253e96488cfb: Grade 0 -> Pred 1 (Incorrect) | Confidence: 0.8924 | Time: 0.016s
+[3/10] Image 0124dffecf29: Grade 1 -> Pred 1 (Correct) | Confidence: 0.6887 | Time: 0.018s
+[4/10] Image 04ac765f91a1: Grade 1 -> Pred 2 (Incorrect) | Confidence: 0.4911 | Time: 0.017s
+[5/10] Image 09f6ab477654: Grade 2 -> Pred 2 (Correct) | Confidence: 0.9290 | Time: 0.014s
+[6/10] Image 032d7b0b4bf6: Grade 2 -> Pred 1 (Incorrect) | Confidence: 0.5656 | Time: 0.016s
+[7/10] Image 093a42649c29: Grade 3 -> Pred 3 (Correct) | Confidence: 0.6091 | Time: 0.017s
+[8/10] Image 14e3f84445f7: Grade 3 -> Pred 4 (Incorrect) | Confidence: 0.8585 | Time: 0.016s
+[9/10] Image 034cb07a550f: Grade 4 -> Pred 4 (Correct) | Confidence: 0.6246 | Time: 0.017s
+[10/10] Image 1bf30c84bbad: Grade 4 -> Pred 2 (Incorrect) | Confidence: 0.6900 | Time: 0.017s
+
+Total Pipeline Execution Time: 16.35s
+Average Processing Time Per Image: 1.6347s
+Successful Explanations: 10 / 10
+Technical Verification: All heatmaps finite, non-blank, matching prediction CSV.

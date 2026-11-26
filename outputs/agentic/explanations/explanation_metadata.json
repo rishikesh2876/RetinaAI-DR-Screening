@@ -1,0 +1,32 @@
+{
+  "agent": "ExplainabilityAgent",
+  "method": "Attention Rollout",
+  "model_architecture": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "checkpoint_path": "checkpoints\\vit\\original\\best_model.pth",
+  "records": {
+    "smoke_test_synth": {
+      "image_id": "smoke_test_synth",
+      "predicted_grade": 2,
+      "predicted_grade_label": "Moderate NPDR",
+      "confidence": 88.5,
+      "saved_files": {
+        "original": "outputs\\agentic\\explanations\\individual\\smoke_test_synth\\original.png",
+        "attention_map": "outputs\\agentic\\explanations\\individual\\smoke_test_synth\\attention_map.png",
+        "heatmap": "outputs\\agentic\\explanations\\individual\\smoke_test_synth\\heatmap.png",
+        "overlay": "outputs\\agentic\\explanations\\individual\\smoke_test_synth\\overlay.png"
+      },
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.12384946644306183
+      },
+      "technical_parameters": {
+        "head_fusion": "mean",
+        "residual_weight": 0.5,
+        "discard_ratio": 0.0,
+        "colormap": "cv2.COLORMAP_JET",
+        "overlay_alpha": 0.55
+      }
+    }
+  }
+}

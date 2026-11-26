@@ -1,0 +1,272 @@
+{
+  "xai_milestone": "Milestone 6: Explainable AI using Attention Rollout",
+  "method": "Attention Rollout (Abnar & Zuidema, ACL 2020)",
+  "model_architecture": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "checkpoint_path": "checkpoints\\vit\\original\\best_model.pth",
+  "dataset": "Internal Test Set (outputs/final_evaluation/final_test_predictions.csv)",
+  "number_of_images_processed": 10,
+  "successful_explanations": 10,
+  "failed_explanations": 0,
+  "total_runtime_seconds": 16.35,
+  "average_time_per_image_seconds": 1.6347,
+  "attention_dimensions": {
+    "patch_tokens": 196,
+    "grid_resolution": [
+      14,
+      14
+    ],
+    "interpolated_resolution": [
+      224,
+      224
+    ]
+  },
+  "technical_parameters": {
+    "head_fusion": "mean",
+    "residual_weight": 0.5,
+    "discard_ratio": 0.0,
+    "colormap": "cv2.COLORMAP_JET",
+    "overlay_alpha": 0.55
+  },
+  "grade_distribution": {
+    "grade_0_examples": 2,
+    "grade_1_examples": 2,
+    "grade_2_examples": 2,
+    "grade_3_examples": 2,
+    "grade_4_examples": 2,
+    "total_correct": 5,
+    "total_incorrect": 5
+  },
+  "sample_records": [
+    {
+      "index": 1,
+      "image_id": "005b95c28852",
+      "actual_grade": 0,
+      "actual_class_name": "No DR",
+      "predicted_grade": 0,
+      "predicted_class_name": "No DR",
+      "status": "Correct",
+      "confidence_probability": 0.9982501864433289,
+      "elapsed_seconds": 0.2412,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.19487909972667694,
+        "std": 0.13303744792938232
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_0_actual_grade_0_predicted_005b95c28852_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_0_actual_grade_0_predicted_005b95c28852_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_0_actual_grade_0_predicted_005b95c28852_overlay.png"
+      },
+      "clinical_interpretation": "High-confidence healthy fundus without microvascular lesions"
+    },
+    {
+      "index": 2,
+      "image_id": "253e96488cfb",
+      "actual_grade": 0,
+      "actual_class_name": "No DR",
+      "predicted_grade": 1,
+      "predicted_class_name": "Mild",
+      "status": "Incorrect",
+      "confidence_probability": 0.8923581838607788,
+      "elapsed_seconds": 0.0155,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.22425828874111176,
+        "std": 0.1551770269870758
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_0_actual_grade_1_predicted_253e96488cfb_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_0_actual_grade_1_predicted_253e96488cfb_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_0_actual_grade_1_predicted_253e96488cfb_overlay.png"
+      },
+      "clinical_interpretation": "Healthy retina misclassified as Grade 1 due to choroidal tessellation"
+    },
+    {
+      "index": 3,
+      "image_id": "0124dffecf29",
+      "actual_grade": 1,
+      "actual_class_name": "Mild",
+      "predicted_grade": 1,
+      "predicted_class_name": "Mild",
+      "status": "Correct",
+      "confidence_probability": 0.6887378692626953,
+      "elapsed_seconds": 0.0179,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.2082025110721588,
+        "std": 0.14741118252277374
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_1_actual_grade_1_predicted_0124dffecf29_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_1_actual_grade_1_predicted_0124dffecf29_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_1_actual_grade_1_predicted_0124dffecf29_overlay.png"
+      },
+      "clinical_interpretation": "Subtle microaneurysms correctly identified as Mild NPDR"
+    },
+    {
+      "index": 4,
+      "image_id": "04ac765f91a1",
+      "actual_grade": 1,
+      "actual_class_name": "Mild",
+      "predicted_grade": 2,
+      "predicted_class_name": "Moderate",
+      "status": "Incorrect",
+      "confidence_probability": 0.4911137521266937,
+      "elapsed_seconds": 0.0169,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.2430390566587448,
+        "std": 0.1461849957704544
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_1_actual_grade_2_predicted_04ac765f91a1_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_1_actual_grade_2_predicted_04ac765f91a1_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_1_actual_grade_2_predicted_04ac765f91a1_overlay.png"
+      },
+      "clinical_interpretation": "Mild NPDR predicted as Grade 2 Moderate (adjacent error)"
+    },
+    {
+      "index": 5,
+      "image_id": "09f6ab477654",
+      "actual_grade": 2,
+      "actual_class_name": "Moderate",
+      "predicted_grade": 2,
+      "predicted_class_name": "Moderate",
+      "status": "Correct",
+      "confidence_probability": 0.9289861917495728,
+      "elapsed_seconds": 0.0142,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3187747597694397,
+        "std": 0.1391906440258026
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_2_actual_grade_2_predicted_09f6ab477654_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_2_actual_grade_2_predicted_09f6ab477654_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_2_actual_grade_2_predicted_09f6ab477654_overlay.png"
+      },
+      "clinical_interpretation": "Well-defined blot hemorrhages and hard exudates (Moderate NPDR)"
+    },
+    {
+      "index": 6,
+      "image_id": "032d7b0b4bf6",
+      "actual_grade": 2,
+      "actual_class_name": "Moderate",
+      "predicted_grade": 1,
+      "predicted_class_name": "Mild",
+      "status": "Incorrect",
+      "confidence_probability": 0.5655677914619446,
+      "elapsed_seconds": 0.0164,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.22405406832695007,
+        "std": 0.16343514621257782
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_2_actual_grade_1_predicted_032d7b0b4bf6_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_2_actual_grade_1_predicted_032d7b0b4bf6_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_2_actual_grade_1_predicted_032d7b0b4bf6_overlay.png"
+      },
+      "clinical_interpretation": "Moderate NPDR predicted as Grade 1 Mild (underestimated severity)"
+    },
+    {
+      "index": 7,
+      "image_id": "093a42649c29",
+      "actual_grade": 3,
+      "actual_class_name": "Severe",
+      "predicted_grade": 3,
+      "predicted_class_name": "Severe",
+      "status": "Correct",
+      "confidence_probability": 0.6090575456619263,
+      "elapsed_seconds": 0.0166,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.2762530446052551,
+        "std": 0.13848821818828583
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_3_actual_grade_3_predicted_093a42649c29_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_3_actual_grade_3_predicted_093a42649c29_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_3_actual_grade_3_predicted_093a42649c29_overlay.png"
+      },
+      "clinical_interpretation": "Extensive intraretinal hemorrhages and IRMA correctly identified as Severe"
+    },
+    {
+      "index": 8,
+      "image_id": "14e3f84445f7",
+      "actual_grade": 3,
+      "actual_class_name": "Severe",
+      "predicted_grade": 4,
+      "predicted_class_name": "Proliferative DR",
+      "status": "Incorrect",
+      "confidence_probability": 0.8584500551223755,
+      "elapsed_seconds": 0.0162,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.33391669392585754,
+        "std": 0.1510084718465805
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_3_actual_grade_4_predicted_14e3f84445f7_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_3_actual_grade_4_predicted_14e3f84445f7_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_3_actual_grade_4_predicted_14e3f84445f7_overlay.png"
+      },
+      "clinical_interpretation": "Severe NPDR predicted as Grade 4 PDR (adjacent high-risk error)"
+    },
+    {
+      "index": 9,
+      "image_id": "034cb07a550f",
+      "actual_grade": 4,
+      "actual_class_name": "Proliferative DR",
+      "predicted_grade": 4,
+      "predicted_class_name": "Proliferative DR",
+      "status": "Correct",
+      "confidence_probability": 0.624573290348053,
+      "elapsed_seconds": 0.0165,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.1833086460828781,
+        "std": 0.12340082228183746
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_4_actual_grade_4_predicted_034cb07a550f_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_4_actual_grade_4_predicted_034cb07a550f_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_4_actual_grade_4_predicted_034cb07a550f_overlay.png"
+      },
+      "clinical_interpretation": "Prominent neovascularization and fibrous proliferation (PDR)"
+    },
+    {
+      "index": 10,
+      "image_id": "1bf30c84bbad",
+      "actual_grade": 4,
+      "actual_class_name": "Proliferative DR",
+      "predicted_grade": 2,
+      "predicted_class_name": "Moderate",
+      "status": "Incorrect",
+      "confidence_probability": 0.6899913549423218,
+      "elapsed_seconds": 0.0168,
+      "attention_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.25936800241470337,
+        "std": 0.14329229295253754
+      },
+      "saved_files": {
+        "original": "outputs\\xai\\attention_rollout\\individual\\original\\grade_4_actual_grade_2_predicted_1bf30c84bbad_original.png",
+        "heatmap": "outputs\\xai\\attention_rollout\\individual\\heatmaps\\grade_4_actual_grade_2_predicted_1bf30c84bbad_heatmap.png",
+        "overlay": "outputs\\xai\\attention_rollout\\individual\\overlays\\grade_4_actual_grade_2_predicted_1bf30c84bbad_overlay.png"
+      },
+      "clinical_interpretation": "Proliferative DR predicted as Grade 2 Moderate (missed subtle neovascular frond)"
+    }
+  ],
+  "verification_status": "PASSED (all heatmaps non-blank, non-negative, finite, matching predictions)"
+}

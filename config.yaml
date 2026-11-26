@@ -1,0 +1,57 @@
+# Configuration for RetinaAI Diabetic Retinopathy Screening System
+
+project:
+  name: "RetinaAI_DR_Screening"
+  version: "0.2.0"
+  description: "Agentic AI-Assisted Diabetic Retinopathy Screening and External Validation"
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_splits: "data/splits"
+  external_data: "data/external/messidor2"
+  checkpoints_cnn: "checkpoints/cnn"
+  checkpoints_vit: "checkpoints/vit"
+  outputs: "outputs"
+  outputs_eda: "outputs/eda"
+  outputs_preprocessing: "outputs/preprocessing"
+  database: "data/screening_history.db"
+
+data:
+  num_classes: 5
+  class_labels:
+    0: "No DR"
+    1: "Mild"
+    2: "Moderate"
+    3: "Severe"
+    4: "Proliferative DR"
+  image_size: 224
+  batch_size: 32
+  splits:
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+    random_seed: 42
+  preprocessing:
+    crop_threshold: 10
+    padding_ratio: 0.01
+    interpolation: "LANCZOS"
+    color_mode: "RGB"
+    imagenet_mean: [0.485, 0.456, 0.406]
+    imagenet_std: [0.229, 0.224, 0.225]
+
+models:
+  cnn:
+    architecture: "efficientnet_b0"
+    pretrained: true
+  vit:
+    architecture: "vit_base_patch16_224"
+    pretrained: true
+
+agents:
+  quality_threshold: 0.60
+  confidence_threshold: 0.75
+  uncertainty_metric: "entropy"
+
+logging:
+  level: "INFO"

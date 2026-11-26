@@ -1,0 +1,68 @@
+{
+  "model_name": "ViT-Tiny + Original Dataset",
+  "checkpoint": "checkpoints\\vit\\original\\best_model.pth",
+  "dataset_split": "Internal Test Split",
+  "total_test_samples": 550,
+  "total_correct_predictions": 450,
+  "total_incorrect_predictions": 100,
+  "accuracy": 0.8182,
+  "macro_precision": 0.6796,
+  "macro_recall": 0.6404,
+  "macro_f1": 0.6564,
+  "weighted_precision": 0.8127,
+  "weighted_recall": 0.8182,
+  "weighted_f1": 0.8134,
+  "quadratic_weighted_kappa": 0.8901,
+  "grade_wise_statistics": {
+    "Grade_0": {
+      "grade": 0,
+      "class_name": "No DR",
+      "support": 271,
+      "correct_predictions": 266,
+      "incorrect_predictions": 5,
+      "precision": 0.9779,
+      "recall": 0.9815,
+      "f1_score": 0.9797
+    },
+    "Grade_1": {
+      "grade": 1,
+      "class_name": "Mild",
+      "support": 56,
+      "correct_predictions": 27,
+      "incorrect_predictions": 29,
+      "precision": 0.5625,
+      "recall": 0.4821,
+      "f1_score": 0.5192
+    },
+    "Grade_2": {
+      "grade": 2,
+      "class_name": "Moderate",
+      "support": 150,
+      "correct_predictions": 122,
+      "incorrect_predictions": 28,
+      "precision": 0.7135,
+      "recall": 0.8133,
+      "f1_score": 0.7601
+    },
+    "Grade_3": {
+      "grade": 3,
+      "class_name": "Severe",
+      "support": 29,
+      "correct_predictions": 11,
+      "incorrect_predictions": 18,
+      "precision": 0.4583,
+      "recall": 0.3793,
+      "f1_score": 0.4151
+    },
+    "Grade_4": {
+      "grade": 4,
+      "class_name": "Proliferative DR",
+      "support": 44,
+      "correct_predictions": 24,
+      "incorrect_predictions": 20,
+      "precision": 0.6857,
+      "recall": 0.5455,
+      "f1_score": 0.6076
+    }
+  }
+}

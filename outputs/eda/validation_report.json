@@ -1,0 +1,148 @@
+{
+  "csv_exists": true,
+  "image_dir_exists": true,
+  "total_csv_records": 3662,
+  "unique_image_ids": 3662,
+  "duplicate_image_ids": [],
+  "missing_values": {},
+  "required_columns_present": true,
+  "missing_columns": [],
+  "invalid_labels": [],
+  "class_distribution": {
+    "0": 1805,
+    "2": 999,
+    "1": 370,
+    "4": 295,
+    "3": 193
+  },
+  "missing_image_files": [],
+  "unexpected_image_files": [],
+  "corrupt_images": [],
+  "image_formats": {
+    "PNG": 3662
+  },
+  "dimensions_sample": [
+    {
+      "id_code": "000c1434d8d7",
+      "width": 3216,
+      "height": 2136,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "001639a390f0",
+      "width": 3216,
+      "height": 2136,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0024cdab0c1e",
+      "width": 2416,
+      "height": 1736,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "002c21358ce6",
+      "width": 1050,
+      "height": 1050,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "005b95c28852",
+      "width": 2048,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0083ee8054ee",
+      "width": 3388,
+      "height": 2588,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0097f532ac9f",
+      "width": 2588,
+      "height": 1958,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "00a8624548a9",
+      "width": 3216,
+      "height": 2136,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "00b74780d31d",
+      "width": 2588,
+      "height": 1958,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "00cb6555d108",
+      "width": 2416,
+      "height": 1736,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "00cc2b75cddd",
+      "width": 1050,
+      "height": 1050,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "00e4ddff966a",
+      "width": 2416,
+      "height": 1736,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "00f6c1be5a33",
+      "width": 1050,
+      "height": 1050,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0104b032c141",
+      "width": 2416,
+      "height": 1736,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0124dffecf29",
+      "width": 3216,
+      "height": 2136,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0125fbd2e791",
+      "width": 1050,
+      "height": 1050,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "012a242ac6ff",
+      "width": 3216,
+      "height": 2136,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "014508ccb9cb",
+      "width": 819,
+      "height": 614,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0151781fe50b",
+      "width": 2048,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "id_code": "0161338f53cc",
+      "width": 1504,
+      "height": 1000,
+      "mode": "RGB"
+    }
+  ],
+  "validation_passed": true,
+  "issues": []
+}

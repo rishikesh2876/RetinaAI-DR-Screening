@@ -1,0 +1,5 @@
+experiment_name,val_loss,accuracy,macro_f1,quadratic_weighted_kappa,epochs_completed
+Exp 1: Baseline (Frozen),0.6636,0.7655,0.509,0.7677,6
+Exp 2: Fine-Tuned (Full),0.4933,0.8127,0.6492,0.8729,10
+Exp 3: Class-Weighted,0.8094,0.7655,0.6077,0.874,10
+Exp 4: Raw Images Ablation,0.8302,0.7709,0.6319,0.8735,6

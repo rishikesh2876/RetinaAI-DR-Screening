@@ -1,0 +1,107 @@
+{
+  "report_id": "rep_20261126_140846_bc698d31",
+  "image_id": "synth_xai_fail_003",
+  "created_at": "2026-11-26T14:08:46.931736+00:00",
+  "overall_status": "CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE",
+  "quality_assessment": {
+    "image_id": "synth_xai_fail_003",
+    "blur_variance": 130.0,
+    "blur_status": "SHARP",
+    "mean_retinal_intensity": 90.0,
+    "exposure_status": "NORMAL_EXPOSURE",
+    "overall_status": "PASS",
+    "continue_automated_grading": true,
+    "quality_warnings": [],
+    "rejection_reason": null
+  },
+  "classification_result": {
+    "image_id": "synth_xai_fail_003",
+    "status": "SUCCESS",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence": 94.1,
+    "class_probabilities": {
+      "0": 0.005,
+      "1": 0.01,
+      "2": 0.044,
+      "3": 0.941,
+      "4": 0.0
+    },
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": "checkpoints/vit/original/best_model.pth",
+    "device": "cuda",
+    "quality_status": null,
+    "quality_warnings": [],
+    "error_message": null,
+    "predicted_label": "Severe NPDR",
+    "confidence_score": 0.941
+  },
+  "explainability_result": {
+    "image_id": "synth_xai_fail_003",
+    "status": "FAILED_EXPLANATION",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence": 94.1,
+    "attention_map_path": null,
+    "heatmap_path": null,
+    "overlay_path": null,
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": null,
+    "method": "Attention Rollout",
+    "execution_device": "cpu",
+    "error_message": "Simulated XAI memory allocation failure",
+    "top_attended_regions": []
+  },
+  "warnings": [
+    "Visual explanation unavailable: Simulated XAI memory allocation failure"
+  ],
+  "limitations": [
+    "RetinaAI is an automated AI-assisted research and screening pipeline and does NOT provide a definitive clinical medical diagnosis or treatment plan.",
+    "Model confidence values represent softmax output probabilities of the neural network and do not signify clinical certainty or probability of disease progression.",
+    "Visual explanations generated via Attention Rollout highlight feature-attribution token flows across Transformer layers; they do NOT delineate or confirm pathological lesions (e.g., microaneurysms, hemorrhages, exudates).",
+    "Screening outcomes must be reviewed and verified by a licensed ophthalmologist, optometrist, or qualified eye care specialist."
+  ],
+  "json_path": null,
+  "markdown_path": null,
+  "error_message": null,
+  "classification": {
+    "image_id": "synth_xai_fail_003",
+    "status": "SUCCESS",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence": 94.1,
+    "class_probabilities": {
+      "0": 0.005,
+      "1": 0.01,
+      "2": 0.044,
+      "3": 0.941,
+      "4": 0.0
+    },
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": "checkpoints/vit/original/best_model.pth",
+    "device": "cuda",
+    "quality_status": null,
+    "quality_warnings": [],
+    "error_message": null,
+    "predicted_label": "Severe NPDR",
+    "confidence_score": 0.941
+  },
+  "explanation": {
+    "image_id": "synth_xai_fail_003",
+    "status": "FAILED_EXPLANATION",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence": 94.1,
+    "attention_map_path": null,
+    "heatmap_path": null,
+    "overlay_path": null,
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": null,
+    "method": "Attention Rollout",
+    "execution_device": "cpu",
+    "error_message": "Simulated XAI memory allocation failure",
+    "top_attended_regions": []
+  },
+  "screening_status": "CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE",
+  "clinical_summary": ""
+}

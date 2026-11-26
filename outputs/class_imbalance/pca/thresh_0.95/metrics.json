@@ -1,0 +1,61 @@
+{
+  "experiment_name": "PCA_Thresh_0.95",
+  "training_duration_seconds": 470.69,
+  "peak_vram_mb": 781.63,
+  "best_epoch_metrics": {
+    "accuracy": 0.8255,
+    "quadratic_weighted_kappa": 0.8852,
+    "macro_precision": 0.7309,
+    "macro_recall": 0.6621,
+    "macro_f1": 0.6828,
+    "weighted_precision": 0.8228,
+    "weighted_recall": 0.8255,
+    "weighted_f1": 0.818,
+    "total_samples": 550,
+    "classwise_metrics": {
+      "class_0_No DR": {
+        "grade": 0,
+        "class_name": "No DR",
+        "precision": 0.9609,
+        "recall": 0.9963,
+        "f1_score": 0.9783,
+        "support": 271
+      },
+      "class_1_Mild": {
+        "grade": 1,
+        "class_name": "Mild",
+        "precision": 0.6471,
+        "recall": 0.5893,
+        "f1_score": 0.6168,
+        "support": 56
+      },
+      "class_2_Moderate": {
+        "grade": 2,
+        "class_name": "Moderate",
+        "precision": 0.7024,
+        "recall": 0.7867,
+        "f1_score": 0.7421,
+        "support": 150
+      },
+      "class_3_Severe": {
+        "grade": 3,
+        "class_name": "Severe",
+        "precision": 0.5714,
+        "recall": 0.5517,
+        "f1_score": 0.5614,
+        "support": 29
+      },
+      "class_4_Proliferative DR": {
+        "grade": 4,
+        "class_name": "Proliferative DR",
+        "precision": 0.7727,
+        "recall": 0.3864,
+        "f1_score": 0.5152,
+        "support": 44
+      }
+    }
+  },
+  "best_val_loss": 0.4804,
+  "best_val_macro_f1": 0.6828,
+  "best_val_qwk": 0.8852
+}

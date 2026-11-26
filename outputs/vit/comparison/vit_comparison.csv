@@ -1,0 +1,5 @@
+Model,Accuracy,Macro Precision,Macro Recall,Macro F1,Weighted F1,QWK,Grade 0 Recall,Grade 1 Recall,Grade 2 Recall,Grade 3 Recall,Grade 4 Recall
+ViT-Tiny Original,0.8291,0.7107,0.6727,0.6841,0.8247,0.8988,0.9926,0.5714,0.7933,0.5517,0.4545
+ViT-Tiny PCA-Reduced,0.8309,0.7237,0.6412,0.668,0.8222,0.8952,0.9889,0.5893,0.84,0.3103,0.4773
+ViT-Tiny Random Undersampling,0.7709,0.6714,0.6377,0.6259,0.7755,0.866,0.9483,0.7857,0.62,0.4483,0.3864
+ViT-Tiny DDPM-Balanced,0.8327,0.7204,0.6351,0.6628,0.8222,0.8931,0.9963,0.5536,0.86,0.3793,0.3864
