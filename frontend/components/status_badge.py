@@ -114,3 +114,57 @@ def get_workflow_status_badge(status: Optional[str]) -> str:
             f'border: 1px solid #94A3B8; padding: 4px 12px; border-radius: 9999px; '
             f'font-size: 0.85rem; font-weight: 700; letter-spacing: 0.03em;">{status}</span>'
         )
+
+
+def get_confidence_badge(status: Optional[str]) -> str:
+    """Renders a styled HTML badge for ConfidenceAgent status (HIGH, MODERATE, LOW, UNAVAILABLE)."""
+    if not status:
+        return '<span style="background-color: rgba(148, 163, 184, 0.15); color: #94A3B8; border: 1px solid #94A3B8; padding: 3px 10px; border-radius: 9999px; font-size: 0.82rem; font-weight: 600;">UNAVAILABLE</span>'
+
+    s = status.upper()
+    if s == "HIGH":
+        return (
+            '<span style="background-color: rgba(16, 185, 129, 0.15); color: #10B981; '
+            'border: 1px solid #10B981; padding: 3px 10px; border-radius: 9999px; '
+            'font-size: 0.82rem; font-weight: 700;">HIGH CONFIDENCE</span>'
+        )
+    elif s == "MODERATE":
+        return (
+            '<span style="background-color: rgba(245, 158, 11, 0.15); color: #F59E0B; '
+            'border: 1px solid #F59E0B; padding: 3px 10px; border-radius: 9999px; '
+            'font-size: 0.82rem; font-weight: 700;">MODERATE CONFIDENCE</span>'
+        )
+    elif s == "LOW":
+        return (
+            '<span style="background-color: rgba(239, 68, 68, 0.15); color: #EF4444; '
+            'border: 1px solid #EF4444; padding: 3px 10px; border-radius: 9999px; '
+            'font-size: 0.82rem; font-weight: 700;">LOW CONFIDENCE</span>'
+        )
+    else:
+        return (
+            f'<span style="background-color: rgba(148, 163, 184, 0.15); color: #94A3B8; '
+            f'border: 1px solid #94A3B8; padding: 3px 10px; border-radius: 9999px; '
+            f'font-size: 0.82rem; font-weight: 600;">{s}</span>'
+        )
+
+
+def get_human_review_badge(requires_review: Optional[bool]) -> str:
+    """Renders a styled HTML badge indicating human review requirement."""
+    if requires_review is True:
+        return (
+            '<span style="background-color: rgba(239, 68, 68, 0.15); color: #EF4444; '
+            'border: 1px solid #EF4444; padding: 3px 10px; border-radius: 9999px; '
+            'font-size: 0.82rem; font-weight: 700;">HUMAN REVIEW REQUIRED</span>'
+        )
+    elif requires_review is False:
+        return (
+            '<span style="background-color: rgba(16, 185, 129, 0.15); color: #10B981; '
+            'border: 1px solid #10B981; padding: 3px 10px; border-radius: 9999px; '
+            'font-size: 0.82rem; font-weight: 600;">NO REVIEW FLAG</span>'
+        )
+    else:
+        return (
+            '<span style="background-color: rgba(148, 163, 184, 0.15); color: #94A3B8; '
+            'border: 1px solid #94A3B8; padding: 3px 10px; border-radius: 9999px; '
+            'font-size: 0.82rem; font-weight: 600;">UNKNOWN</span>'
+        )

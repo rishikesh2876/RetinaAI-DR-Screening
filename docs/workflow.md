@@ -35,12 +35,24 @@
                                                 |
                                                 v
 +-------------------------------------------------------------------------------------------------+
-|                                5. AGENTIC AI & CLINICAL TRIAGE                                  |
-|  - Agent 1 (Quality): Rejection/recapture check on illumination & sharpness                     |
-|  - Agent 2 (Diagnosis): Dual-backbone CNN (EfficientNet) + ViT classification                  |
-|  - Agent 3 (Confidence): Entropy, disagreement & specialist referral triage                    |
-|  - Agent 4 (Reporting): Structured clinical summary with Grad-CAM & Attention overlays          |
+|                                5. FOUR-AGENT SCREENING PIPELINE                                 |
+|  - Agent 1 (Image Quality): Laplacian blur & exposure gate (PASS/BORDERLINE/REJECT/INVALID)    |
+|  - Agent 2 (DR Classification): ViT-Tiny 5-class grading & softmax probabilities (Grades 0-4)   |
+|  - Agent 3 (Confidence): Top-2 margin, confidence tier (HIGH/MODERATE/LOW) & human review flag  |
+|  - Agent 4 (Screening Report): Consolidates all outputs into JSON & Markdown audit reports      |
 +-------------------------------------------------------------------------------------------------+
+```
+
+---
+
+## Testing & Verification Commands
+
+```powershell
+# Launch interactive Streamlit screening dashboard
+.\venv\Scripts\streamlit.exe run app.py
+
+# Run complete multi-agent & frontend test suite
+.\venv\Scripts\python.exe -m pytest tests\ -v
 ```
 
 ---

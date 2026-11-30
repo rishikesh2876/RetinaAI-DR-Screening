@@ -82,7 +82,7 @@ def render_workflow_pipeline_stepper(result: Any) -> None:
     """Renders the 4 sequential specialist-agent pipeline stages with actual execution statuses."""
     qr = getattr(result, "quality_report", None)
     cr = getattr(result, "classification_report", None)
-    xr = getattr(result, "explanation_report", None)
+    cf = getattr(result, "confidence_report", None)
     sr = getattr(result, "screening_report", None)
     skipped = getattr(result, "skipped_agents", {}) or {}
 
@@ -114,19 +114,27 @@ def render_workflow_pipeline_stepper(result: Any) -> None:
         c_status, c_color, c_bg = "SKIPPED", "#64748B", "rgba(100, 116, 139, 0.15)"
         c_note = "Skipped"
 
-    # Stage 3: Explainability
-    if "ExplainabilityAgent" in skipped:
-        x_status, x_color, x_bg = "BLOCKED", "#64748B", "rgba(100, 116, 139, 0.15)"
-        x_note = "Upstream halted"
-    elif xr is not None and xr.status == "SUCCESS":
-        x_status, x_color, x_bg = "COMPLETED", "#10B981", "rgba(16, 185, 129, 0.15)"
-        x_note = "Attention Rollout generated"
-    elif xr is not None and xr.status == "FAILED_EXPLANATION":
-        x_status, x_color, x_bg = "FAILED", "#F59E0B", "rgba(245, 158, 11, 0.15)"
-        x_note = "Rollout failed"
+    # Stage 3: Confidence Assessment
+    if "ConfidenceAgent" in skipped:
+        cf_status, cf_color, cf_bg = "BLOCKED", "#64748B", "rgba(100, 116, 139, 0.15)"
+        cf_note = "Upstream halted"
+    elif cf is not None and cf.status == "SUCCESS":
+        tier = cf.confidence_status
+        if tier == "HIGH":
+            cf_status, cf_color, cf_bg = "HIGH", "#10B981", "rgba(16, 185, 129, 0.15)"
+        elif tier == "MODERATE":
+            cf_status, cf_color, cf_bg = "MODERATE", "#F59E0B", "rgba(245, 158, 11, 0.15)"
+        else:
+            cf_status, cf_color, cf_bg = "LOW", "#EF4444", "rgba(239, 68, 68, 0.15)"
+        margin_txt = f"{cf.confidence_margin * 100:.1f}%" if cf.confidence_margin is not None else "N/A"
+        rev_txt = "Review: YES" if cf.requires_human_review else "Review: NO"
+        cf_note = f"Margin: {margin_txt} | {rev_txt}"
+    elif cf is not None and cf.status == "FAILED_CONFIDENCE":
+        cf_status, cf_color, cf_bg = "FAILED", "#F59E0B", "rgba(245, 158, 11, 0.15)"
+        cf_note = "Unavailable (Review: YES)"
     else:
-        x_status, x_color, x_bg = "SKIPPED", "#64748B", "rgba(100, 116, 139, 0.15)"
-        x_note = "Skipped"
+        cf_status, cf_color, cf_bg = "SKIPPED", "#64748B", "rgba(100, 116, 139, 0.15)"
+        cf_note = "Skipped"
 
     # Stage 4: Screening Report
     if getattr(result, "workflow_status", "") == "REPORT_GENERATION_FAILED":
@@ -145,7 +153,7 @@ def render_workflow_pipeline_stepper(result: Any) -> None:
     stages = [
         {"num": "1", "name": "Image Quality Agent", "role": "Quality Gatekeeper", "icon": "🔬", "status": q_status, "color": q_color, "bg": q_bg, "note": q_note},
         {"num": "2", "name": "DR Classification Agent", "role": "ViT-Tiny 5-Class", "icon": "🧠", "status": c_status, "color": c_color, "bg": c_bg, "note": c_note},
-        {"num": "3", "name": "Explainability Agent", "role": "Attention Rollout", "icon": "👁️", "status": x_status, "color": x_color, "bg": x_bg, "note": x_note},
+        {"num": "3", "name": "Confidence Agent", "role": "Uncertainty & Margin", "icon": "🎯", "status": cf_status, "color": cf_color, "bg": cf_bg, "note": cf_note},
         {"num": "4", "name": "Screening Report Agent", "role": "Audit Synthesis", "icon": "📋", "status": r_status, "color": r_color, "bg": r_bg, "note": r_note},
     ]
 
@@ -253,9 +261,9 @@ def render_screening_summary_dashboard(result: Any) -> None:
     """Renders the executive multi-agent screening summary dashboard."""
     qr = getattr(result, "quality_report", None)
     cr = getattr(result, "classification_report", None)
-    xr = getattr(result, "explanation_report", None)
+    cf = getattr(result, "confidence_report", None)
     sr = getattr(result, "screening_report", None)
-    
+
     # Resolve sub-status labels
     q_label = qr.overall_status if qr else "SKIPPED"
     if cr and cr.status == "SUCCESS":
@@ -266,9 +274,17 @@ def render_screening_summary_dashboard(result: Any) -> None:
         c_label = "BLOCKED"
     else:
         c_label = "SKIPPED"
-        
-    x_label = xr.status if xr else "SKIPPED"
-    
+
+    if cf and cf.status == "SUCCESS":
+        rev_flag = "Review Required" if cf.requires_human_review else "No Review Flag"
+        cf_label = f"{cf.confidence_status} ({rev_flag})"
+    elif cf and cf.status == "FAILED_CONFIDENCE":
+        cf_label = "UNAVAILABLE (Review)"
+    elif cf and cf.status == "BLOCKED_BY_CLASSIFICATION":
+        cf_label = "BLOCKED"
+    else:
+        cf_label = "SKIPPED"
+
     if getattr(result, "workflow_status", "") == "REPORT_GENERATION_FAILED":
         r_label = "PERSIST_FAIL"
     elif sr and getattr(sr, "json_path", None):
@@ -306,8 +322,8 @@ def render_screening_summary_dashboard(result: Any) -> None:
                     <div style="color: #F8FAFC; font-weight: 600; font-size: 0.85rem; margin-top: 2px;">{c_label}</div>
                 </div>
                 <div style="background: #0F172A; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.04);">
-                    <div style="color: #94A3B8; font-size: 0.72rem; text-transform: uppercase;">Explainability Stage</div>
-                    <div style="color: #F8FAFC; font-weight: 600; font-size: 0.9rem; margin-top: 2px;">{x_label}</div>
+                    <div style="color: #94A3B8; font-size: 0.72rem; text-transform: uppercase;">Confidence Stage</div>
+                    <div style="color: #F8FAFC; font-weight: 600; font-size: 0.85rem; margin-top: 2px;">{cf_label}</div>
                 </div>
                 <div style="background: #0F172A; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.04);">
                     <div style="color: #94A3B8; font-size: 0.72rem; text-transform: uppercase;">Report Generation</div>

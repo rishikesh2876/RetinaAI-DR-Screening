@@ -4,18 +4,17 @@ This agent is responsible for:
 1. Consolidating structured outputs from:
    - ImageQualityAgent (QualityReport)
    - DRClassificationAgent (ClassificationReport)
-   - ExplainabilityAgent (ExplanationReport)
+   - ConfidenceAgent (ConfidenceReport)
 2. Enforcing cross-agent consistency and validation rules.
 3. Determining the overall workflow screening status without modifying upstream predictions.
 4. Generating human-readable Markdown and machine-readable JSON reports.
 5. Managing persistent report artifacts under `outputs/screening_reports/`.
 
 Strict scope boundaries:
-- Does NOT perform image processing, DR classification, or attention computation.
+- Does NOT perform image processing, DR classification, or confidence computation.
 - Does NOT provide an independent clinical medical diagnosis.
 - Does NOT invent referral recommendations, treatment regimens, or urgency intervals.
 - Does NOT equate softmax probability to clinical certainty.
-- Does NOT claim attention rollout represents pathological lesion identification.
 """
 
 from datetime import datetime, timezone
@@ -27,11 +26,12 @@ import uuid
 from src.schemas.agent_schemas import (
     QualityReport,
     ClassificationReport,
-    ExplanationReport,
+    ConfidenceReport,
     ScreeningReport,
     OverallQualityStatus,
     ClassificationStatus,
-    ExplanationStatus,
+    ConfidenceExecutionStatus,
+    ConfidenceStatus,
     ScreeningStatus,
 )
 from src.utils.logger import get_logger
@@ -40,15 +40,15 @@ logger = get_logger("ScreeningReportAgent")
 
 DEFAULT_LIMITATIONS: List[str] = [
     "RetinaAI is an automated AI-assisted research and screening pipeline and does NOT provide a definitive clinical medical diagnosis or treatment plan.",
-    "Model confidence values represent softmax output probabilities of the neural network and do not signify clinical certainty or probability of disease progression.",
-    "Visual explanations generated via Attention Rollout highlight feature-attribution token flows across Transformer layers; they do NOT delineate or confirm pathological lesions (e.g., microaneurysms, hemorrhages, exudates).",
+    "Model confidence values and top-two probability margins represent uncalibrated softmax outputs of the neural network and do NOT signify clinical certainty or guarantee prediction correctness.",
+    "Confidence tiers (HIGH, MODERATE, LOW) use provisional validation-derived thresholds and do NOT detect all model errors or substitute for clinical oversight.",
     "Screening outcomes must be reviewed and verified by a licensed ophthalmologist, optometrist, or qualified eye care specialist.",
 ]
 
 
 class ScreeningReportAgent:
     """Specialist agent that consolidates multi-agent screening outputs into structured reports.
-    
+
     Attributes:
         output_dir: Base directory for saving screening reports and metadata.
         project_name: Full project identifier.
@@ -75,19 +75,19 @@ class ScreeningReportAgent:
         self,
         quality_report: Optional[QualityReport],
         classification_report: Optional[ClassificationReport],
-        explanation_report: Optional[ExplanationReport] = None,
+        confidence_report: Optional[ConfidenceReport] = None,
         image_id: Optional[str] = None,
         save_outputs: bool = True,
     ) -> ScreeningReport:
         """Consolidates upstream agent reports into a standardized ScreeningReport.
-        
+
         Args:
             quality_report: Structured output from ImageQualityAgent.
             classification_report: Structured output from DRClassificationAgent.
-            explanation_report: Optional output from ExplainabilityAgent.
+            confidence_report: Optional output from ConfidenceAgent.
             image_id: Optional image identifier. Inferred from reports if not provided.
             save_outputs: Whether to write JSON and Markdown reports to disk.
-            
+
         Returns:
             Fully populated ScreeningReport dataclass.
         """
@@ -104,8 +104,8 @@ class ScreeningReportAgent:
             candidate_ids.append(str(quality_report.image_id).strip())
         if classification_report is not None and getattr(classification_report, "image_id", None):
             candidate_ids.append(str(classification_report.image_id).strip())
-        if explanation_report is not None and getattr(explanation_report, "image_id", None):
-            candidate_ids.append(str(explanation_report.image_id).strip())
+        if confidence_report is not None and getattr(confidence_report, "image_id", None):
+            candidate_ids.append(str(confidence_report.image_id).strip())
 
         unique_ids = list(dict.fromkeys(candidate_ids))
         resolved_image_id = unique_ids[0] if unique_ids else "unknown_image"
@@ -127,7 +127,7 @@ class ScreeningReportAgent:
                 overall_status=overall_status,
                 quality_assessment=quality_report,
                 classification_result=classification_report,
-                explainability_result=explanation_report,
+                confidence_result=confidence_report,
                 warnings=warnings,
                 error_message=error_message,
                 save_outputs=save_outputs,
@@ -146,7 +146,7 @@ class ScreeningReportAgent:
                 overall_status=ScreeningStatus.SCREENING_FAILED.value,
                 quality_assessment=None,
                 classification_result=classification_report,
-                explainability_result=explanation_report,
+                confidence_result=confidence_report,
                 warnings=warnings,
                 error_message=err,
                 save_outputs=save_outputs,
@@ -171,7 +171,6 @@ class ScreeningReportAgent:
 
         # Case A: Quality Rejected or Invalid Input
         if not can_grade or q_status in (OverallQualityStatus.REJECT.value, OverallQualityStatus.INVALID_INPUT.value):
-            # Check for invalid combination: Quality REJECT but Classification SUCCESS
             if classification_report is not None and classification_report.status == ClassificationStatus.SUCCESS.value:
                 inconsistent_msg = (
                     f"Inconsistent pipeline state: Image quality rejected (status='{q_status}'), "
@@ -191,7 +190,6 @@ class ScreeningReportAgent:
                 overall_status = ScreeningStatus.CLASSIFICATION_FAILED.value
                 error_message = "DR classification report is missing."
             elif classification_report.status == ClassificationStatus.BLOCKED_BY_QUALITY.value:
-                # Inconsistent: quality permitted grading but classification claims blocked by quality
                 inconsistent_msg = "Inconsistent state: Quality permitted grading but classification reported BLOCKED_BY_QUALITY."
                 logger.error(inconsistent_msg)
                 warnings.append(inconsistent_msg)
@@ -201,27 +199,37 @@ class ScreeningReportAgent:
                 overall_status = ScreeningStatus.CLASSIFICATION_FAILED.value
                 error_message = classification_report.error_message or "DR classification failed during model inference."
             elif classification_report.status == ClassificationStatus.SUCCESS.value:
-                # Classification succeeded, now evaluate explanation report
-                if explanation_report is None:
-                    overall_status = ScreeningStatus.CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE.value
-                    warnings.append("Visual explanation report was not provided or unavailable.")
-                elif explanation_report.status == ExplanationStatus.SUCCESS.value:
-                    # Check for borderline quality or existing warnings
+                # Classification succeeded; evaluate ConfidenceReport
+                if confidence_report is None:
+                    overall_status = ScreeningStatus.CLASSIFICATION_COMPLETED_CONFIDENCE_UNAVAILABLE.value
+                    warnings.append("Confidence assessment report was not provided or is unavailable; human review advised.")
+                elif confidence_report.status == ConfidenceExecutionStatus.SUCCESS.value:
+                    c_tier = confidence_report.confidence_status
+                    if c_tier == ConfidenceStatus.LOW.value or confidence_report.requires_human_review:
+                        warnings.append(
+                            f"Human review flagged ({c_tier} confidence): "
+                            f"{confidence_report.review_reason or 'Low confidence or narrow top-two margin.'}"
+                        )
+                    elif c_tier == ConfidenceStatus.MODERATE.value:
+                        warnings.append(
+                            f"Moderate confidence uncertainty: "
+                            f"{confidence_report.review_reason or 'Interpret prediction cautiously.'}"
+                        )
+
                     if q_status == OverallQualityStatus.BORDERLINE.value or len(warnings) > 0:
                         overall_status = ScreeningStatus.SCREENING_COMPLETED_WITH_WARNINGS.value
                     else:
                         overall_status = ScreeningStatus.SCREENING_COMPLETED.value
-                elif explanation_report.status == ExplanationStatus.FAILED_EXPLANATION.value:
-                    overall_status = ScreeningStatus.CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE.value
-                    xai_err = explanation_report.error_message or "Attention Rollout generation failed."
-                    warnings.append(f"Visual explanation unavailable: {xai_err}")
-                elif explanation_report.status == ExplanationStatus.BLOCKED_BY_CLASSIFICATION.value:
-                    # Inconsistent with classification SUCCESS
-                    overall_status = ScreeningStatus.CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE.value
-                    warnings.append(f"Visual explanation unavailable: {explanation_report.error_message}")
+                elif confidence_report.status in (
+                    ConfidenceExecutionStatus.FAILED_CONFIDENCE.value,
+                    ConfidenceExecutionStatus.BLOCKED_BY_CLASSIFICATION.value,
+                ):
+                    overall_status = ScreeningStatus.CLASSIFICATION_COMPLETED_CONFIDENCE_UNAVAILABLE.value
+                    conf_err = confidence_report.error_message or confidence_report.status
+                    warnings.append(f"Confidence assessment unavailable ({conf_err}); human review required.")
                 else:
-                    overall_status = ScreeningStatus.CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE.value
-                    warnings.append(f"Visual explanation status: {explanation_report.status}")
+                    overall_status = ScreeningStatus.CLASSIFICATION_COMPLETED_CONFIDENCE_UNAVAILABLE.value
+                    warnings.append(f"Confidence assessment status: {confidence_report.status}")
             else:
                 overall_status = ScreeningStatus.SCREENING_FAILED.value
                 error_message = f"Unrecognized classification status: '{classification_report.status}'"
@@ -236,7 +244,7 @@ class ScreeningReportAgent:
             overall_status=overall_status,
             quality_assessment=quality_report,
             classification_result=classification_report,
-            explainability_result=explanation_report,
+            confidence_result=confidence_report,
             warnings=warnings,
             error_message=error_message,
             save_outputs=save_outputs,
@@ -250,7 +258,7 @@ class ScreeningReportAgent:
         overall_status: str,
         quality_assessment: Optional[QualityReport],
         classification_result: Optional[ClassificationReport],
-        explainability_result: Optional[ExplanationReport],
+        confidence_result: Optional[ConfidenceReport],
         warnings: List[str],
         error_message: Optional[str],
         save_outputs: bool,
@@ -263,7 +271,7 @@ class ScreeningReportAgent:
             overall_status=overall_status,
             quality_assessment=quality_assessment,
             classification_result=classification_result,
-            explainability_result=explainability_result,
+            confidence_result=confidence_result,
             warnings=warnings,
             limitations=list(self.limitations),
             json_path=None,
@@ -302,6 +310,9 @@ class ScreeningReportAgent:
         lines.append(f"- **Report ID:** `{report.report_id}`")
         lines.append(f"- **Image ID:** `{report.image_id}`")
         lines.append(f"- **Overall Workflow Status:** `{report.overall_status}`")
+        if report.confidence_result is not None:
+            lines.append(f"- **Confidence Status:** `{report.confidence_result.confidence_status}`")
+            lines.append(f"- **Human Review Required:** `{'YES' if report.confidence_result.requires_human_review else 'NO'}`")
         if report.error_message:
             lines.append(f"- **Status Detail / Message:** {report.error_message}")
         lines.append("")
@@ -334,7 +345,7 @@ class ScreeningReportAgent:
         elif report.overall_status == ScreeningStatus.IMAGE_REJECTED.value:
             lines.append("> [!IMPORTANT]")
             lines.append("> Automated DR grading was **BLOCKED** due to inadequate image quality.")
-            lines.append("> Any preliminary model output is invalidated and excluded from clinical consideration.")
+            lines.append("> Any preliminary model output is invalidated and excluded from consideration.")
         elif cr.status != ClassificationStatus.SUCCESS.value:
             lines.append(f"- **Classification Status:** `{cr.status}`")
             lines.append(f"- **Error Detail:** {cr.error_message or 'Classification could not be completed.'}")
@@ -356,28 +367,42 @@ class ScreeningReportAgent:
                 lines.append("")
         lines.append("")
 
-        # Section 4: Explainability (Attention Rollout)
-        lines.append("## 4. Visual Explainability (Attention Rollout)")
+        # Section 4: Confidence Assessment
+        lines.append("## 4. Confidence Assessment & Uncertainty Analysis")
         lines.append("")
-        xr = report.explainability_result
-        if xr is None:
-            lines.append("*Visual explanation was not requested or is unavailable.*")
-        elif xr.status == ExplanationStatus.SUCCESS.value:
-            lines.append(f"- **XAI Status:** `{xr.status}`")
-            lines.append(f"- **Method:** `{xr.method}`")
-            lines.append(f"- **Execution Device:** `{xr.execution_device}`")
-            lines.append(f"- **Attention Map File:** `{xr.attention_map_path}`")
-            lines.append(f"- **Heatmap Visualization:** `{xr.heatmap_path}`")
-            lines.append(f"- **Blended Overlay Visualization:** `{xr.overlay_path}`")
+        cf = report.confidence_result
+        if cf is None:
+            lines.append("*Confidence assessment was not executed or is unavailable.*")
+        elif cf.status == ConfidenceExecutionStatus.SUCCESS.value:
+            lines.append(f"- **Execution Status:** `{cf.status}`")
+            lines.append(f"- **Confidence Status:** **`{cf.confidence_status}`**")
+            lines.append(f"- **Maximum Softmax Probability:** **{cf.confidence_score * 100.0:.2f}%**" if cf.confidence_score is not None else "- **Maximum Softmax Probability:** `N/A`")
+            if cf.second_highest_probability is not None:
+                runner_up_desc = (
+                    f"Grade {cf.second_highest_grade} ({cf.second_highest_grade_label})"
+                    if cf.second_highest_grade is not None
+                    else "Runner-Up Class"
+                )
+                lines.append(f"- **Second-Highest Probability:** `{cf.second_highest_probability * 100.0:.2f}%` ({runner_up_desc})")
+            else:
+                lines.append("- **Second-Highest Probability:** `N/A`")
+            lines.append(f"- **Top-Two Probability Margin:** **{cf.confidence_margin * 100.0:.2f}%**" if cf.confidence_margin is not None else "- **Top-Two Probability Margin:** `N/A`")
+            lines.append(f"- **Human Review Flag (`requires_human_review`):** **`{'YES' if cf.requires_human_review else 'NO'}`**")
+            if cf.review_reason:
+                lines.append(f"- **Review / Assessment Rationale:** {cf.review_reason}")
             lines.append("")
             lines.append("> [!NOTE]")
-            lines.append("> The attention overlay visualizes self-attention token flow from the `[CLS]` token across Transformer layers.")
-            lines.append("> High-attention regions indicate feature attribution in the model's internal representations, NOT definitive lesion delineations.")
+            lines.append("> Softmax confidence and top-two probability margins are uncalibrated neural network outputs.")
+            lines.append("> They do not guarantee prediction correctness, detect all errors, or constitute calibrated clinical risk.")
         else:
-            lines.append(f"- **XAI Status:** `{xr.status}`")
-            lines.append(f"- **Notice:** Visual explanation could not be generated ({xr.error_message or 'Upstream condition'}).")
+            lines.append(f"- **Execution Status:** `{cf.status}`")
+            lines.append(f"- **Confidence Status:** `{cf.confidence_status}`")
+            lines.append(f"- **Human Review Flag:** `{'YES' if cf.requires_human_review else 'NO'}`")
+            lines.append(f"- **Notice:** Confidence assessment could not be completed ({cf.error_message or 'Upstream condition'}).")
+            if cf.review_reason:
+                lines.append(f"- **Review Rationale:** {cf.review_reason}")
             if report.classification_result and report.classification_result.status == ClassificationStatus.SUCCESS.value:
-                lines.append("- **Traceability Note:** Upstream DR classification remains valid and unaffected by XAI failure.")
+                lines.append("- **Traceability Note:** Upstream DR classification remains intact and preserved; human review is flagged.")
         lines.append("")
 
         # Section 5: Warnings and Notifications
@@ -405,14 +430,7 @@ class ScreeningReportAgent:
         return json.dumps(report.to_dict(), indent=2)
 
     def save_report(self, report: ScreeningReport) -> Tuple[str, str]:
-        """Saves JSON and Markdown report files to disk without overwriting existing files.
-        
-        Args:
-            report: ScreeningReport to serialize.
-            
-        Returns:
-            Tuple of (json_file_path_str, markdown_file_path_str).
-        """
+        """Saves JSON and Markdown report files to disk without overwriting existing files."""
         json_dir = self.output_dir / "json"
         md_dir = self.output_dir / "markdown"
         json_dir.mkdir(parents=True, exist_ok=True)
@@ -425,22 +443,18 @@ class ScreeningReportAgent:
         json_path = json_dir / f"{base_filename}.json"
         md_path = md_dir / f"{base_filename}.md"
 
-        # Guard against collision (append counter if needed)
         counter = 1
         while json_path.exists() or md_path.exists():
             json_path = json_dir / f"{base_filename}_{counter}.json"
             md_path = md_dir / f"{base_filename}_{counter}.md"
             counter += 1
 
-        # 1. Write JSON
         with open(json_path, "w", encoding="utf-8") as f:
             f.write(self.render_json(report))
 
-        # 2. Write Markdown
         with open(md_path, "w", encoding="utf-8") as f:
             f.write(self.render_markdown(report))
 
-        # 3. Update report_metadata ledger
         self._update_metadata_ledger(report, str(json_path), str(md_path))
 
         logger.info(f"Screening report saved: JSON -> {json_path.name}, MD -> {md_path.name}")
@@ -470,6 +484,12 @@ class ScreeningReportAgent:
             pred_grade = report.classification_result.predicted_grade
             conf = report.classification_result.confidence
 
+        conf_status = None
+        req_review = None
+        if report.confidence_result:
+            conf_status = report.confidence_result.confidence_status
+            req_review = report.confidence_result.requires_human_review
+
         ledger_data["reports"][report.report_id] = {
             "report_id": report.report_id,
             "image_id": report.image_id,
@@ -477,6 +497,8 @@ class ScreeningReportAgent:
             "overall_status": report.overall_status,
             "predicted_grade": pred_grade,
             "confidence": conf,
+            "confidence_status": conf_status,
+            "requires_human_review": req_review,
             "quality_status": report.quality_assessment.overall_status if report.quality_assessment else None,
             "warnings_count": len(report.warnings),
             "json_path": json_path,
@@ -500,4 +522,7 @@ class ScreeningReportAgent:
             "Grade 3": "Severe Non-Proliferative DR",
             "Grade 4": "Proliferative Diabetic Retinopathy",
         }
-        return mapping.get(key, key)
+        if key in mapping:
+            return mapping[key]
+        prefix = key.split(" (")[0].strip() if " (" in key else key
+        return mapping.get(prefix, key)

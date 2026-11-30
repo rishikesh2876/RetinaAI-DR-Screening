@@ -1,0 +1,78 @@
+{
+  "n_val": 550,
+  "val_accuracy": 0.8291,
+  "n_correct": 456,
+  "n_incorrect": 94,
+  "correct_conf_mean": 0.9178,
+  "correct_conf_q25": 0.894,
+  "correct_conf_q10": 0.7058,
+  "incorrect_conf_mean": 0.7306,
+  "incorrect_conf_q25": 0.5813,
+  "incorrect_conf_q75": 0.8785,
+  "correct_margin_mean": 0.8511,
+  "correct_margin_q25": 0.8171,
+  "correct_margin_q10": 0.4596,
+  "incorrect_margin_mean": 0.5128,
+  "incorrect_margin_q25": 0.2218,
+  "incorrect_margin_q75": 0.794,
+  "tiers": {
+    "HIGH": {
+      "n": 397,
+      "acc_pct": 91.7
+    },
+    "MODERATE": {
+      "n": 78,
+      "acc_pct": 67.9
+    },
+    "LOW": {
+      "n": 75,
+      "acc_pct": 52.0
+    }
+  },
+  "sweep": [
+    {
+      "config": "H(0.75,0.40) L(0.55,0.20)",
+      "high_n": 447,
+      "high_acc": 89.9,
+      "mod_n": 62,
+      "mod_acc": 56.5,
+      "low_n": 41,
+      "low_acc": 46.3,
+      "low_pct_total": 7.5,
+      "errors_caught_pct": 23.4
+    },
+    {
+      "config": "H(0.80,0.40) L(0.60,0.20)",
+      "high_n": 423,
+      "high_acc": 90.8,
+      "mod_n": 70,
+      "mod_acc": 62.9,
+      "low_n": 57,
+      "low_acc": 49.1,
+      "low_pct_total": 10.4,
+      "errors_caught_pct": 30.9
+    },
+    {
+      "config": "H(0.80,0.45) L(0.60,0.25)",
+      "high_n": 423,
+      "high_acc": 90.8,
+      "mod_n": 64,
+      "mod_acc": 62.5,
+      "low_n": 63,
+      "low_acc": 50.8,
+      "low_pct_total": 11.5,
+      "errors_caught_pct": 33.0
+    },
+    {
+      "config": "H(0.85,0.50)* L(0.65,0.25)",
+      "high_n": 397,
+      "high_acc": 91.7,
+      "mod_n": 78,
+      "mod_acc": 67.9,
+      "low_n": 75,
+      "low_acc": 52.0,
+      "low_pct_total": 13.6,
+      "errors_caught_pct": 38.3
+    }
+  ]
+}

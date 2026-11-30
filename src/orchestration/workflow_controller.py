@@ -3,13 +3,13 @@
 Orchestrates the sequential, conditional execution of the four specialist agents:
 1. ImageQualityAgent
 2. DRClassificationAgent
-3. ExplainabilityAgent
+3. ConfidenceAgent
 4. ScreeningReportAgent
 
 Enforces strict conditional branching:
-- Quality REJECT / INVALID_INPUT -> Skips Classification & Explainability; produces IMAGE_REJECTED report.
-- Classification FAILED -> Skips Explainability; produces CLASSIFICATION_FAILED report.
-- Explanation FAILED -> Preserves successful classification; produces partial success report.
+- Quality REJECT / INVALID_INPUT -> Skips Classification & Confidence; produces IMAGE_REJECTED report.
+- Classification FAILED -> Skips Confidence; produces CLASSIFICATION_FAILED report.
+- Confidence FAILED -> Handled safely (never silently marked HIGH; requires_human_review=True); preserves classification in PARTIAL_SUCCESS report.
 - Full Dependency Injection enables pure synthetic verification without model weights or GPU inference.
 """
 
@@ -25,11 +25,12 @@ from PIL import Image
 from src.schemas.agent_schemas import (
     QualityReport,
     ClassificationReport,
-    ExplanationReport,
+    ConfidenceReport,
     ScreeningReport,
     OverallQualityStatus,
     ClassificationStatus,
-    ExplanationStatus,
+    ConfidenceExecutionStatus,
+    ConfidenceStatus,
     ScreeningStatus,
     WorkflowStatus,
     WorkflowResult,
@@ -40,12 +41,12 @@ logger = get_logger("WorkflowController")
 
 
 class WorkflowController:
-    """Central orchestrator coordinating multi-agent retinal screening workflow.
-    
+    """Central orchestrator coordinating the four-agent retinal screening workflow.
+
     Attributes:
         quality_agent: Specialist agent for blur and exposure assessment.
         classification_agent: Specialist agent for ViT-Tiny DR grading.
-        explainability_agent: Specialist agent for Attention Rollout visualization.
+        confidence_agent: Specialist agent for softmax confidence & top-two margin evaluation.
         screening_report_agent: Specialist agent for JSON/Markdown report consolidation.
         output_dir: Directory for workflow reports and verification artifacts.
     """
@@ -54,7 +55,7 @@ class WorkflowController:
         self,
         quality_agent: Optional[Any] = None,
         classification_agent: Optional[Any] = None,
-        explainability_agent: Optional[Any] = None,
+        confidence_agent: Optional[Any] = None,
         screening_report_agent: Optional[Any] = None,
         output_dir: Union[str, Path] = "outputs/agentic/workflow_verification",
         auto_instantiate_defaults: bool = False,
@@ -66,7 +67,7 @@ class WorkflowController:
         # Injected or lazily instantiated specialist agents
         self._quality_agent = quality_agent
         self._classification_agent = classification_agent
-        self._explainability_agent = explainability_agent
+        self._confidence_agent = confidence_agent
         self._screening_report_agent = screening_report_agent
 
         if auto_instantiate_defaults:
@@ -82,9 +83,9 @@ class WorkflowController:
             from src.agents.classification_agent import DRClassificationAgent
             self._classification_agent = DRClassificationAgent()
 
-        if self._explainability_agent is None:
-            from src.agents.explainability_agent import ExplainabilityAgent
-            self._explainability_agent = ExplainabilityAgent()
+        if self._confidence_agent is None:
+            from src.agents.confidence_agent import ConfidenceAgent
+            self._confidence_agent = ConfidenceAgent()
 
         if self._screening_report_agent is None:
             from src.agents.screening_report_agent import ScreeningReportAgent
@@ -109,13 +110,13 @@ class WorkflowController:
         return self._classification_agent
 
     @property
-    def explainability_agent(self) -> Any:
-        if self._explainability_agent is None:
+    def confidence_agent(self) -> Any:
+        if self._confidence_agent is None:
             if self.auto_instantiate_defaults:
                 self._ensure_default_agents()
             else:
-                raise RuntimeError("ExplainabilityAgent is not injected or initialized.")
-        return self._explainability_agent
+                raise RuntimeError("ConfidenceAgent is not injected or initialized.")
+        return self._confidence_agent
 
     @property
     def screening_report_agent(self) -> Any:
@@ -132,13 +133,19 @@ class WorkflowController:
         image_id: Optional[str] = None,
         save_reports: bool = True,
     ) -> WorkflowResult:
-        """Executes the complete end-to-end multi-agent screening workflow.
-        
+        """Executes the complete end-to-end four-agent screening workflow.
+
+        Sequence:
+        1. ImageQualityAgent
+        2. DRClassificationAgent
+        3. ConfidenceAgent
+        4. ScreeningReportAgent
+
         Args:
             image_input: Fundus image (Path, str, numpy array, PIL Image).
             image_id: Optional unique identifier for the subject/image.
             save_reports: Whether to save JSON and Markdown reports to disk.
-            
+
         Returns:
             WorkflowResult containing all reports, execution trace, and status.
         """
@@ -163,7 +170,7 @@ class WorkflowController:
 
         quality_report: Optional[QualityReport] = None
         classification_report: Optional[ClassificationReport] = None
-        explanation_report: Optional[ExplanationReport] = None
+        confidence_report: Optional[ConfidenceReport] = None
         screening_report: Optional[ScreeningReport] = None
 
         logger.info(f"Starting workflow {workflow_id} for image '{resolved_id}'")
@@ -188,15 +195,14 @@ class WorkflowController:
             executed_agents.append("ImageQualityAgent (FAILED)")
             execution_trace.append(f"1. Image Quality Agent: FAILED - Exception: {e}")
             skipped_agents["DRClassificationAgent"] = "QUALITY_AGENT_EXCEPTION"
-            skipped_agents["ExplainabilityAgent"] = "QUALITY_AGENT_EXCEPTION"
+            skipped_agents["ConfidenceAgent"] = "QUALITY_AGENT_EXCEPTION"
             execution_trace.append("2. DR Classification Agent: SKIPPED - QUALITY_AGENT_EXCEPTION")
-            execution_trace.append("3. Explainability Agent: SKIPPED - QUALITY_AGENT_EXCEPTION")
-            
-            # Attempt report generation for failure traceability
+            execution_trace.append("3. Confidence Agent: SKIPPED - QUALITY_AGENT_EXCEPTION")
+
             screening_report = self._safe_generate_report(
                 quality_report=None,
                 classification_report=None,
-                explanation_report=None,
+                confidence_report=None,
                 image_id=resolved_id,
                 save_reports=save_reports,
                 executed_agents=executed_agents,
@@ -210,7 +216,7 @@ class WorkflowController:
                 workflow_status=WorkflowStatus.WORKFLOW_FAILED.value,
                 quality_report=None,
                 classification_report=None,
-                explanation_report=None,
+                confidence_report=None,
                 screening_report=screening_report,
                 executed_agents=executed_agents,
                 skipped_agents=skipped_agents,
@@ -232,18 +238,16 @@ class WorkflowController:
         )
 
         if is_rejected:
-            # Quality failed or rejected -> Skip Classification and Explainability
             skip_reason = f"QUALITY_{quality_report.overall_status}"
             skipped_agents["DRClassificationAgent"] = skip_reason
-            skipped_agents["ExplainabilityAgent"] = "CLASSIFICATION_NOT_EXECUTED"
+            skipped_agents["ConfidenceAgent"] = "CLASSIFICATION_NOT_EXECUTED"
             execution_trace.append(f"2. DR Classification Agent: SKIPPED - {skip_reason}")
-            execution_trace.append("3. Explainability Agent: SKIPPED - CLASSIFICATION_NOT_EXECUTED")
+            execution_trace.append("3. Confidence Agent: SKIPPED - CLASSIFICATION_NOT_EXECUTED")
 
-            # Route directly to Screening Report Agent
             screening_report = self._safe_generate_report(
                 quality_report=quality_report,
                 classification_report=None,
-                explanation_report=None,
+                confidence_report=None,
                 image_id=resolved_id,
                 save_reports=save_reports,
                 executed_agents=executed_agents,
@@ -258,7 +262,7 @@ class WorkflowController:
                 workflow_status=workflow_status,
                 quality_report=quality_report,
                 classification_report=None,
-                explanation_report=None,
+                confidence_report=None,
                 screening_report=screening_report,
                 executed_agents=executed_agents,
                 skipped_agents=skipped_agents,
@@ -293,13 +297,13 @@ class WorkflowController:
             logger.error(f"[{workflow_id}] {err_text}")
             executed_agents.append("DRClassificationAgent (FAILED)")
             execution_trace.append(f"2. DR Classification Agent: FAILED - Exception: {e}")
-            skipped_agents["ExplainabilityAgent"] = "CLASSIFICATION_AGENT_EXCEPTION"
-            execution_trace.append("3. Explainability Agent: SKIPPED - CLASSIFICATION_AGENT_EXCEPTION")
+            skipped_agents["ConfidenceAgent"] = "CLASSIFICATION_AGENT_EXCEPTION"
+            execution_trace.append("3. Confidence Agent: SKIPPED - CLASSIFICATION_AGENT_EXCEPTION")
 
             screening_report = self._safe_generate_report(
                 quality_report=quality_report,
                 classification_report=None,
-                explanation_report=None,
+                confidence_report=None,
                 image_id=resolved_id,
                 save_reports=save_reports,
                 executed_agents=executed_agents,
@@ -313,7 +317,7 @@ class WorkflowController:
                 workflow_status=WorkflowStatus.WORKFLOW_FAILED.value,
                 quality_report=quality_report,
                 classification_report=None,
-                explanation_report=None,
+                confidence_report=None,
                 screening_report=screening_report,
                 executed_agents=executed_agents,
                 skipped_agents=skipped_agents,
@@ -329,16 +333,14 @@ class WorkflowController:
         # CONDITIONAL BRANCH: Classification Outcome
         # =====================================================================
         if classification_report.status != ClassificationStatus.SUCCESS.value:
-            # Classification failed -> Skip Explainability
             skip_reason = f"CLASSIFICATION_{classification_report.status}"
-            skipped_agents["ExplainabilityAgent"] = skip_reason
-            execution_trace.append(f"3. Explainability Agent: SKIPPED - {skip_reason}")
+            skipped_agents["ConfidenceAgent"] = skip_reason
+            execution_trace.append(f"3. Confidence Agent: SKIPPED - {skip_reason}")
 
-            # Route to Screening Report Agent
             screening_report = self._safe_generate_report(
                 quality_report=quality_report,
                 classification_report=classification_report,
-                explanation_report=None,
+                confidence_report=None,
                 image_id=resolved_id,
                 save_reports=save_reports,
                 executed_agents=executed_agents,
@@ -353,7 +355,7 @@ class WorkflowController:
                 workflow_status=workflow_status,
                 quality_report=quality_report,
                 classification_report=classification_report,
-                explanation_report=None,
+                confidence_report=None,
                 screening_report=screening_report,
                 executed_agents=executed_agents,
                 skipped_agents=skipped_agents,
@@ -366,27 +368,53 @@ class WorkflowController:
             )
 
         # =====================================================================
-        # STAGE 3: Explainability Agent
+        # STAGE 3: Confidence Agent
         # =====================================================================
         try:
-            explanation_report = self.explainability_agent.generate_explanation(
-                image_input,
+            confidence_report = self.confidence_agent.evaluate_confidence(
                 classification_report=classification_report,
                 image_id=resolved_id,
             )
-            executed_agents.append("ExplainabilityAgent")
-            x_status = explanation_report.status
-            execution_trace.append(f"3. Explainability Agent: EXECUTED - {x_status}")
+            executed_agents.append("ConfidenceAgent")
+            cf_exec_status = confidence_report.status
+            cf_tier = confidence_report.confidence_status
+            execution_trace.append(
+                f"3. Confidence Agent: EXECUTED - {cf_exec_status} ({cf_tier}, review={confidence_report.requires_human_review})"
+            )
 
-            if x_status != ExplanationStatus.SUCCESS.value:
-                warnings.append(f"Visual explanation unavailable: {explanation_report.error_message or x_status}")
+            if cf_exec_status != ConfidenceExecutionStatus.SUCCESS.value:
+                warnings.append(
+                    f"Confidence assessment unavailable: {confidence_report.error_message or cf_exec_status}"
+                )
+                # Ensure failed confidence never silently defaults to HIGH
+                if confidence_report.confidence_status == ConfidenceStatus.HIGH.value:
+                    confidence_report.confidence_status = ConfidenceStatus.UNAVAILABLE.value
+                confidence_report.requires_human_review = True
+            elif cf_tier == ConfidenceStatus.LOW.value or confidence_report.requires_human_review:
+                warnings.append(
+                    f"Human review required ({cf_tier} confidence): {confidence_report.review_reason}"
+                )
+            elif cf_tier == ConfidenceStatus.MODERATE.value:
+                warnings.append(
+                    f"Moderate confidence uncertainty: {confidence_report.review_reason}"
+                )
 
         except Exception as e:
-            logger.warning(f"[{workflow_id}] ExplainabilityAgent raised exception: {e}")
-            executed_agents.append("ExplainabilityAgent (FAILED)")
-            execution_trace.append(f"3. Explainability Agent: FAILED - Exception: {e}")
-            warnings.append(f"ExplainabilityAgent raised exception: {e}")
-            explanation_report = None
+            logger.warning(f"[{workflow_id}] ConfidenceAgent raised exception: {e}")
+            executed_agents.append("ConfidenceAgent (FAILED)")
+            execution_trace.append(f"3. Confidence Agent: FAILED - Exception: {e}")
+            warnings.append(f"ConfidenceAgent raised exception: {e}")
+            # Fail safely: never silently mark prediction HIGH
+            confidence_report = ConfidenceReport(
+                image_id=resolved_id,
+                status=ConfidenceExecutionStatus.FAILED_CONFIDENCE.value,
+                predicted_grade=classification_report.predicted_grade,
+                predicted_grade_label=classification_report.predicted_grade_label,
+                confidence_status=ConfidenceStatus.UNAVAILABLE.value,
+                requires_human_review=True,
+                review_reason="Confidence evaluation encountered an unexpected error; human review required.",
+                error_message=str(e),
+            )
 
         # =====================================================================
         # STAGE 4: Screening Report Agent
@@ -394,7 +422,7 @@ class WorkflowController:
         screening_report = self._safe_generate_report(
             quality_report=quality_report,
             classification_report=classification_report,
-            explanation_report=explanation_report,
+            confidence_report=confidence_report,
             image_id=resolved_id,
             save_reports=save_reports,
             executed_agents=executed_agents,
@@ -431,7 +459,7 @@ class WorkflowController:
                     error_message
                     or "ScreeningReportAgent failed to generate final report."
                 )
-        elif explanation_report is None or explanation_report.status != ExplanationStatus.SUCCESS.value:
+        elif confidence_report is None or confidence_report.status != ConfidenceExecutionStatus.SUCCESS.value:
             workflow_status = WorkflowStatus.PARTIAL_SUCCESS.value
         elif quality_report.overall_status == OverallQualityStatus.BORDERLINE.value or len(warnings) > 0:
             workflow_status = WorkflowStatus.SUCCESS_WITH_WARNINGS.value
@@ -447,7 +475,7 @@ class WorkflowController:
             workflow_status=workflow_status,
             quality_report=quality_report,
             classification_report=classification_report,
-            explanation_report=explanation_report,
+            confidence_report=confidence_report,
             screening_report=screening_report,
             executed_agents=executed_agents,
             skipped_agents=skipped_agents,
@@ -463,18 +491,18 @@ class WorkflowController:
         self,
         quality_report: Optional[QualityReport],
         classification_report: Optional[ClassificationReport],
-        explanation_report: Optional[ExplanationReport],
+        confidence_report: Optional[ConfidenceReport],
         image_id: str,
         save_reports: bool,
         executed_agents: List[str],
         execution_trace: List[str],
     ) -> Optional[ScreeningReport]:
-        """Safely invokes ScreeningReportAgent without allowing exceptions to unhandle."""
+        """Safely invokes ScreeningReportAgent without allowing exceptions to propagate."""
         try:
             report = self.screening_report_agent.generate_report(
                 quality_report=quality_report,
                 classification_report=classification_report,
-                explanation_report=explanation_report,
+                confidence_report=confidence_report,
                 image_id=image_id,
                 save_outputs=save_reports,
             )

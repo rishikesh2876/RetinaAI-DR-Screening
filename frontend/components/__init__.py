@@ -8,12 +8,13 @@ from frontend.components.status_badge import (
     get_quality_badge,
     get_agent_status_badge,
     get_workflow_status_badge,
+    get_confidence_badge,
+    get_human_review_badge,
 )
 from frontend.components.visualizations import (
     render_probability_bars,
     render_image_preview_box,
     render_workflow_pipeline_stepper,
-    render_tri_panel_explanation,
     render_screening_summary_dashboard,
 )
 
@@ -26,9 +27,10 @@ __all__ = [
     "get_quality_badge",
     "get_agent_status_badge",
     "get_workflow_status_badge",
+    "get_confidence_badge",
+    "get_human_review_badge",
     "render_probability_bars",
     "render_image_preview_box",
     "render_workflow_pipeline_stepper",
-    "render_tri_panel_explanation",
     "render_screening_summary_dashboard",
 ]

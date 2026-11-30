@@ -16,8 +16,8 @@ import torch
 import torch.nn as nn
 from PIL import Image
 
-from src.agents import ExplainabilityAgent
 from src.agents.explainability_agent import (
+    ExplainabilityAgent,
     VIT_NORMALIZATION_MEAN,
     VIT_NORMALIZATION_STD,
 )

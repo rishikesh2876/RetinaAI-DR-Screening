@@ -155,19 +155,19 @@ def render_dashboard() -> None:
     a_col3, a_col4 = st.columns(2)
     with a_col3:
         render_agent_card(
-            name="3. Explainability Agent",
-            role="Visual Evidence & Interpretability",
+            name="3. Confidence Agent",
+            role="Uncertainty & Review Gate",
             status="Ready",
-            description="Computes Attention Rollout across all 12 transformer layers and self-attention heads to generate 14×14 grid attention maps, bicubic heatmaps, and JET overlays.",
-            icon="💡",
-            metrics_summary="Attention Rollout | Bicubic Heatmap | JET Color Overlay",
+            description="Evaluates 5-class softmax probabilities, runner-up class separation (top-two margin), and provisional confidence thresholds (HIGH / MODERATE / LOW) to flag uncertain cases for human review.",
+            icon="🎯",
+            metrics_summary="Max Softmax | Top-Two Margin | Human Review Flag",
         )
     with a_col4:
         render_agent_card(
             name="4. Screening Report Agent",
             role="Audit Consolidation & Reporting",
             status="Ready",
-            description="Assembles all upstream agent metadata, diagnostic probabilities, and XAI artifact paths into structured JSON records and clinical GitHub-flavored Markdown reports.",
+            description="Assembles upstream quality metrics, DR classification probabilities, and confidence assessment into structured JSON records and GitHub-flavored Markdown screening reports.",
             icon="📋",
             metrics_summary="Structured JSON | Markdown Reports | Non-Diagnostic Disclaimers",
         )
@@ -198,8 +198,8 @@ def render_dashboard() -> None:
                 </div>
                 <span style="color: #64748B; font-size: 1.2rem;">➔</span>
                 <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #F59E0B; border-radius: 8px; padding: 10px 14px; text-align: center; flex: 1; min-width: 140px;">
-                    <div style="color: #F59E0B; font-weight: 700; font-size: 0.85rem;">Stage 3: XAI</div>
-                    <div style="color: #94A3B8; font-size: 0.75rem;">Attention Rollout</div>
+                    <div style="color: #F59E0B; font-weight: 700; font-size: 0.85rem;">Stage 3: Confidence</div>
+                    <div style="color: #94A3B8; font-size: 0.75rem;">Margin &amp; Review Flag</div>
                 </div>
                 <span style="color: #64748B; font-size: 1.2rem;">➔</span>
                 <div style="background: rgba(45, 212, 191, 0.1); border: 1px solid #2DD4BF; border-radius: 8px; padding: 10px 14px; text-align: center; flex: 1; min-width: 140px;">
@@ -208,7 +208,7 @@ def render_dashboard() -> None:
                 </div>
             </div>
             <div style="margin-top: 10px; color: #94A3B8; font-size: 0.8rem; line-height: 1.4;">
-                <strong style="color: #CBD5E1;">Conditional Execution Rules:</strong> If Stage 1 detects <span style="color: #EF4444; font-weight: 600;">REJECT</span> or <span style="color: #EF4444; font-weight: 600;">INVALID_INPUT</span>, Stages 2 and 3 are automatically skipped to prevent corrupted inferences. If Stage 3 encounters an unexpected issue, the verified classification results in Stage 2 are strictly preserved.
+                <strong style="color: #CBD5E1;">Conditional Execution Rules:</strong> If Stage 1 detects <span style="color: #EF4444; font-weight: 600;">REJECT</span> or <span style="color: #EF4444; font-weight: 600;">INVALID_INPUT</span>, Stages 2 and 3 are automatically skipped to prevent corrupted inferences. If Stage 3 encounters an error, it fails safely with <code>requires_human_review = True</code> while preserving Stage 2 classification results.
             </div>
         </div>
         """,

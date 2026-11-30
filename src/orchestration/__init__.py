@@ -3,7 +3,7 @@
 Provides the central multi-agent workflow controller coordinating:
 1. ImageQualityAgent
 2. DRClassificationAgent
-3. ExplainabilityAgent
+3. ConfidenceAgent
 4. ScreeningReportAgent
 """
 

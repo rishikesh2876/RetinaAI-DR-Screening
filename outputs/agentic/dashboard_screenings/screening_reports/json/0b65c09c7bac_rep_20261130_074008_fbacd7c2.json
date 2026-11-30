@@ -1,0 +1,121 @@
+{
+  "report_id": "rep_20261130_074008_fbacd7c2",
+  "image_id": "0b65c09c7bac",
+  "created_at": "2026-11-30T07:40:08.765716+00:00",
+  "overall_status": "SCREENING_COMPLETED_WITH_WARNINGS",
+  "quality_assessment": {
+    "image_id": "0b65c09c7bac",
+    "blur_variance": 75.4897,
+    "blur_status": "SHARP",
+    "mean_retinal_intensity": 122.9032,
+    "exposure_status": "NORMAL_EXPOSURE",
+    "overall_status": "PASS",
+    "continue_automated_grading": true,
+    "quality_warnings": [],
+    "rejection_reason": null
+  },
+  "classification_result": {
+    "image_id": "0b65c09c7bac",
+    "status": "SUCCESS",
+    "predicted_grade": 2,
+    "predicted_grade_label": "Moderate NPDR",
+    "confidence": 61.1099,
+    "class_probabilities": {
+      "Grade 0 (No DR)": 0.000326,
+      "Grade 1 (Mild NPDR)": 0.383466,
+      "Grade 2 (Moderate NPDR)": 0.611099,
+      "Grade 3 (Severe NPDR)": 0.004006,
+      "Grade 4 (Proliferative DR)": 0.001103
+    },
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": "checkpoints\\vit\\original\\best_model.pth",
+    "device": "cuda",
+    "quality_status": "PASS",
+    "quality_warnings": [],
+    "error_message": null,
+    "predicted_label": "Moderate NPDR",
+    "confidence_score": 0.6110990000000001
+  },
+  "confidence_result": {
+    "image_id": "0b65c09c7bac",
+    "status": "SUCCESS",
+    "predicted_grade": 2,
+    "predicted_grade_label": "Moderate NPDR",
+    "confidence_score": 0.611099,
+    "second_highest_probability": 0.383466,
+    "second_highest_grade": 1,
+    "second_highest_grade_label": "Mild NPDR",
+    "confidence_margin": 0.227633,
+    "confidence_status": "LOW",
+    "requires_human_review": true,
+    "review_reason": "LOW confidence \u2014 maximum softmax probability (61.11%) is below the low-confidence threshold (65%) and top-two probability margin (22.76%) is below the minimum margin threshold (25%) with Grade 1 (Mild NPDR) at 38.35%. Flagged for human review.",
+    "thresholds_used": {
+      "high_confidence_thresh": 0.85,
+      "high_margin_thresh": 0.5,
+      "low_confidence_thresh": 0.65,
+      "low_margin_thresh": 0.25
+    },
+    "error_message": null,
+    "confidence_pct": 61.1099
+  },
+  "explainability_result": null,
+  "warnings": [
+    "Human review flagged (LOW confidence): LOW confidence \u2014 maximum softmax probability (61.11%) is below the low-confidence threshold (65%) and top-two probability margin (22.76%) is below the minimum margin threshold (25%) with Grade 1 (Mild NPDR) at 38.35%. Flagged for human review."
+  ],
+  "limitations": [
+    "RetinaAI is an automated AI-assisted research and screening pipeline and does NOT provide a definitive clinical medical diagnosis or treatment plan.",
+    "Model confidence values and top-two probability margins represent uncalibrated softmax outputs of the neural network and do NOT signify clinical certainty or guarantee prediction correctness.",
+    "Confidence tiers (HIGH, MODERATE, LOW) use provisional validation-derived thresholds and do NOT detect all model errors or substitute for clinical oversight.",
+    "Screening outcomes must be reviewed and verified by a licensed ophthalmologist, optometrist, or qualified eye care specialist."
+  ],
+  "json_path": null,
+  "markdown_path": null,
+  "error_message": null,
+  "classification": {
+    "image_id": "0b65c09c7bac",
+    "status": "SUCCESS",
+    "predicted_grade": 2,
+    "predicted_grade_label": "Moderate NPDR",
+    "confidence": 61.1099,
+    "class_probabilities": {
+      "Grade 0 (No DR)": 0.000326,
+      "Grade 1 (Mild NPDR)": 0.383466,
+      "Grade 2 (Moderate NPDR)": 0.611099,
+      "Grade 3 (Severe NPDR)": 0.004006,
+      "Grade 4 (Proliferative DR)": 0.001103
+    },
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": "checkpoints\\vit\\original\\best_model.pth",
+    "device": "cuda",
+    "quality_status": "PASS",
+    "quality_warnings": [],
+    "error_message": null,
+    "predicted_label": "Moderate NPDR",
+    "confidence_score": 0.6110990000000001
+  },
+  "confidence_assessment": {
+    "image_id": "0b65c09c7bac",
+    "status": "SUCCESS",
+    "predicted_grade": 2,
+    "predicted_grade_label": "Moderate NPDR",
+    "confidence_score": 0.611099,
+    "second_highest_probability": 0.383466,
+    "second_highest_grade": 1,
+    "second_highest_grade_label": "Mild NPDR",
+    "confidence_margin": 0.227633,
+    "confidence_status": "LOW",
+    "requires_human_review": true,
+    "review_reason": "LOW confidence \u2014 maximum softmax probability (61.11%) is below the low-confidence threshold (65%) and top-two probability margin (22.76%) is below the minimum margin threshold (25%) with Grade 1 (Mild NPDR) at 38.35%. Flagged for human review.",
+    "thresholds_used": {
+      "high_confidence_thresh": 0.85,
+      "high_margin_thresh": 0.5,
+      "low_confidence_thresh": 0.65,
+      "low_margin_thresh": 0.25
+    },
+    "error_message": null,
+    "confidence_pct": 61.1099
+  },
+  "explanation": null,
+  "screening_status": "SCREENING_COMPLETED_WITH_WARNINGS",
+  "clinical_summary": ""
+}

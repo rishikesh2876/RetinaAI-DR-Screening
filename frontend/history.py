@@ -18,6 +18,8 @@ from frontend.components.status_badge import (
     get_grade_badge,
     get_quality_badge,
     get_workflow_status_badge,
+    get_confidence_badge,
+    get_human_review_badge,
 )
 from frontend.components.visualizations import render_probability_bars
 from src.utils.logger import get_logger
@@ -53,6 +55,7 @@ def parse_screening_record(json_path: Path) -> Optional[Dict[str, Any]]:
 
     q_res = data.get("quality_assessment") or {}
     c_res = data.get("classification_result") or data.get("classification") or {}
+    cf_res = data.get("confidence_result") or data.get("confidence_assessment") or {}
     x_res = data.get("explainability_result") or data.get("explanation") or {}
 
     # Check corresponding markdown report file on disk
@@ -81,7 +84,13 @@ def parse_screening_record(json_path: Path) -> Optional[Dict[str, Any]]:
         "predicted_grade": pred_grade,
         "grade_label": c_res.get("predicted_grade_label", "N/A"),
         "confidence": conf,
+        "confidence_status": cf_res.get("confidence_status", "N/A"),
+        "requires_human_review": cf_res.get("requires_human_review"),
+        "confidence_margin": cf_res.get("confidence_margin"),
+        "second_highest_probability": cf_res.get("second_highest_probability"),
+        "review_reason": cf_res.get("review_reason"),
         "classification_result": c_res,
+        "confidence_result": cf_res,
         "explainability_result": x_res,
         "warnings": data.get("warnings", []),
         "limitations": data.get("limitations", []),
@@ -343,6 +352,7 @@ def render_history(
                 "SCREENING_COMPLETED_WITH_WARNINGS",
                 "IMAGE_REJECTED",
                 "CLASSIFICATION_FAILED",
+                "CLASSIFICATION_COMPLETED_CONFIDENCE_UNAVAILABLE",
                 "CLASSIFICATION_COMPLETED_EXPLANATION_UNAVAILABLE",
                 "SCREENING_FAILED",
                 "SUCCESS",
@@ -408,6 +418,8 @@ def render_history(
     # =========================================================================
     table_rows = []
     for r in filtered_records:
+        rev_val = r.get("requires_human_review")
+        rev_str = "REQUIRED" if rev_val is True else ("NO" if rev_val is False else "N/A")
         table_rows.append({
             "Screening ID": r["report_id"],
             "Image ID": r["image_id"],
@@ -417,6 +429,8 @@ def render_history(
             "Predicted Grade": f"Grade {r['predicted_grade']}" if r["predicted_grade"] is not None else "Not Graded",
             "Grade Label": r["grade_label"],
             "Confidence (%)": f"{r['confidence']:.2f}%" if r["confidence"] is not None else "N/A",
+            "Confidence Status": r.get("confidence_status", "N/A"),
+            "Human Review": rev_str,
             "Workflow Status": r["overall_status"],
             "Report Persisted": "PERSISTED" if r["json_persisted"] else "MISSING",
         })
@@ -455,7 +469,7 @@ def render_history(
     sel = record_map[selected_rep_id]["record"]
     q_data = sel.get("quality_assessment") or {}
     c_data = sel.get("classification_result") or {}
-    x_data = sel.get("explainability_result") or {}
+    cf_data = sel.get("confidence_result") or {}
 
     # 5.1 Overview Banner
     st.markdown(
@@ -607,72 +621,111 @@ def render_history(
     else:
         st.info("DR Classification results are unavailable for this record.")
 
-    # 5.4 Explainability Section
+    # 5.4 Confidence Assessment Section
     st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
-    st.markdown("#### 3. Explainable AI (Attention Rollout)")
+    st.markdown("#### 3. Confidence Assessment & Human Review Gate")
 
-    x_status = x_data.get("status")
-    heatmap_p = x_data.get("heatmap_path")
-    overlay_p = x_data.get("overlay_path")
+    cf_exec_status = cf_data.get("status")
+    if cf_exec_status == "SUCCESS":
+        cf_cols = st.columns(4)
+        c_score = cf_data.get("confidence_score")
+        c_sec = cf_data.get("second_highest_probability")
+        c_margin = cf_data.get("confidence_margin")
+        c_tier = cf_data.get("confidence_status", "UNAVAILABLE")
+        c_review = cf_data.get("requires_human_review")
+        c_reason = cf_data.get("review_reason")
+        sec_grade = cf_data.get("second_highest_grade")
+        sec_label = cf_data.get("second_highest_grade_label")
 
-    if x_status == "SUCCESS":
-        x_col1, x_col2 = st.columns(2)
-        with x_col1:
-            st.markdown("<div style='font-size: 0.82rem; font-weight: 600; color: #CBD5E1; margin-bottom: 6px; text-align: center;'>Attention Rollout Heatmap</div>", unsafe_allow_html=True)
-            if heatmap_p and Path(heatmap_p).exists():
-                try:
-                    h_img = Image.open(heatmap_p)
-                    st.image(h_img, use_container_width=True)
-                except Exception as e:
-                    st.warning(f"Could not load heatmap: {e}")
-            else:
-                st.markdown(
-                    """
-                    <div style="background: #0F172A; border: 1px dashed rgba(255,255,255,0.1); border-radius: 8px; height: 180px; display: flex; align-items: center; justify-content: center; color: #64748B; font-size: 0.8rem;">
-                        Attention Heatmap File Unavailable on Disk
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+        max_str = f"{float(c_score) * 100:.2f}%" if isinstance(c_score, (int, float)) else "N/A"
+        sec_str = f"{float(c_sec) * 100:.2f}%" if isinstance(c_sec, (int, float)) else "N/A"
+        margin_str = f"{float(c_margin) * 100:.2f}%" if isinstance(c_margin, (int, float)) else "N/A"
+        runner_txt = f"Grade {sec_grade} ({sec_label})" if sec_grade is not None else "Runner-Up Class"
 
-        with x_col2:
-            st.markdown("<div style='font-size: 0.82rem; font-weight: 600; color: #CBD5E1; margin-bottom: 6px; text-align: center;'>Blended Retinal Overlay</div>", unsafe_allow_html=True)
-            if overlay_p and Path(overlay_p).exists():
-                try:
-                    o_img = Image.open(overlay_p)
-                    st.image(o_img, use_container_width=True)
-                except Exception as e:
-                    st.warning(f"Could not load overlay: {e}")
-            else:
-                st.markdown(
-                    """
-                    <div style="background: #0F172A; border: 1px dashed rgba(255,255,255,0.1); border-radius: 8px; height: 180px; display: flex; align-items: center; justify-content: center; color: #64748B; font-size: 0.8rem;">
-                        Blended Overlay File Unavailable on Disk
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+        with cf_cols[0]:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.85rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">Max Softmax Score</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #38BDF8; font-family: monospace; margin: 4px 0;">{max_str}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with cf_cols[1]:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.85rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">2nd Highest Prob</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #CBD5E1; font-family: monospace; margin: 4px 0;">{sec_str}</div>
+                    <div style="font-size: 0.75rem; color: #94A3B8;">{runner_txt}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with cf_cols[2]:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.85rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">Top-Two Margin</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #2DD4BF; font-family: monospace; margin: 4px 0;">{margin_str}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with cf_cols[3]:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.85rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">Confidence &amp; Review</div>
+                    <div style="margin: 6px 0;">{get_confidence_badge(c_tier)}</div>
+                    <div style="margin-top: 6px;">{get_human_review_badge(c_review)}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        if c_reason:
+            border_c = "#EF4444" if c_review else ("#F59E0B" if c_tier == "MODERATE" else "#10B981")
+            bg_c = "rgba(239, 68, 68, 0.08)" if c_review else ("rgba(245, 158, 11, 0.08)" if c_tier == "MODERATE" else "rgba(16, 185, 129, 0.08)")
+            st.markdown(
+                f"""
+                <div style="background: {bg_c}; border-left: 3px solid {border_c}; border-radius: 6px; padding: 0.75rem 0.95rem; margin-top: 0.8rem; font-size: 0.82rem; color: #CBD5E1; line-height: 1.45;">
+                    <strong>Assessment Rationale:</strong> {c_reason}
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
         st.markdown(
             """
-            <div style="background: rgba(56, 189, 248, 0.06); border-left: 3px solid #38BDF8; border-radius: 6px; padding: 0.7rem 0.9rem; margin-top: 0.85rem; font-size: 0.8rem; color: #CBD5E1; line-height: 1.45;">
-                <strong style="color: #38BDF8;">ℹ️ Explainability Limitation:</strong> Attention Rollout visualizes model attention patterns. It does not prove causal reasoning or clinically validated lesion localization.
+            <div style="background: rgba(56, 189, 248, 0.06); border-left: 3px solid #38BDF8; border-radius: 6px; padding: 0.7rem 0.9rem; margin-top: 0.75rem; font-size: 0.8rem; color: #CBD5E1; line-height: 1.45;">
+                <strong style="color: #38BDF8;">ℹ️ Confidence Limitation:</strong> Softmax probabilities and top-two margins are uncalibrated model outputs using provisional thresholds. They do not guarantee prediction correctness or constitute calibrated clinical probability.
             </div>
             """,
             unsafe_allow_html=True,
         )
-    elif x_status == "BLOCKED_BY_CLASSIFICATION":
+    elif cf_exec_status == "BLOCKED_BY_CLASSIFICATION":
         st.markdown(
             """
             <div style="background-color: #1E293B; border: 1px dashed rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 1rem 1.2rem; color: #94A3B8; font-size: 0.88rem;">
-                <span>ℹ️ Attention Rollout Skipped:</span>
-                Explainability generation was blocked because upstream classification was halted or rejected.
+                <span>ℹ️ Confidence Evaluation Skipped:</span>
+                Confidence assessment was blocked because upstream classification was halted or rejected.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    elif cf_exec_status == "FAILED_CONFIDENCE":
+        st.markdown(
+            f"""
+            <div style="background-color: #1E293B; border: 1px solid #F59E0B; border-radius: 10px; padding: 1rem 1.2rem; color: #FCD34D; font-size: 0.88rem;">
+                <strong>⚠️ Confidence Assessment Unavailable (Human Review Required):</strong> {cf_data.get('error_message') or 'Confidence evaluation failed safely.'}
             </div>
             """,
             unsafe_allow_html=True,
         )
     else:
-        st.info("Explainability visualization is unavailable for this record.")
+        st.info("Confidence assessment metadata is unavailable for this record (legacy screening format).")
 
     # 5.5 Report Presentation and Genuine Downloads
     st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)

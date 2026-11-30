@@ -1,0 +1,121 @@
+{
+  "report_id": "rep_20261130_074333_6cf34a27",
+  "image_id": "0bab4b301d71",
+  "created_at": "2026-11-30T07:43:33.204065+00:00",
+  "overall_status": "SCREENING_COMPLETED_WITH_WARNINGS",
+  "quality_assessment": {
+    "image_id": "0bab4b301d71",
+    "blur_variance": 99.1381,
+    "blur_status": "SHARP",
+    "mean_retinal_intensity": 108.9543,
+    "exposure_status": "NORMAL_EXPOSURE",
+    "overall_status": "PASS",
+    "continue_automated_grading": true,
+    "quality_warnings": [],
+    "rejection_reason": null
+  },
+  "classification_result": {
+    "image_id": "0bab4b301d71",
+    "status": "SUCCESS",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence": 79.0566,
+    "class_probabilities": {
+      "Grade 0 (No DR)": 0.0,
+      "Grade 1 (Mild NPDR)": 0.001874,
+      "Grade 2 (Moderate NPDR)": 0.16479,
+      "Grade 3 (Severe NPDR)": 0.790566,
+      "Grade 4 (Proliferative DR)": 0.042769
+    },
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": "checkpoints\\vit\\original\\best_model.pth",
+    "device": "cuda",
+    "quality_status": "PASS",
+    "quality_warnings": [],
+    "error_message": null,
+    "predicted_label": "Severe NPDR",
+    "confidence_score": 0.790566
+  },
+  "confidence_result": {
+    "image_id": "0bab4b301d71",
+    "status": "SUCCESS",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence_score": 0.790566,
+    "second_highest_probability": 0.16479,
+    "second_highest_grade": 2,
+    "second_highest_grade_label": "Moderate NPDR",
+    "confidence_margin": 0.625776,
+    "confidence_status": "MODERATE",
+    "requires_human_review": false,
+    "review_reason": "MODERATE confidence uncertainty \u2014 max softmax probability (79.06%) is below 85%. Interpret prediction cautiously.",
+    "thresholds_used": {
+      "high_confidence_thresh": 0.85,
+      "high_margin_thresh": 0.5,
+      "low_confidence_thresh": 0.65,
+      "low_margin_thresh": 0.25
+    },
+    "error_message": null,
+    "confidence_pct": 79.0566
+  },
+  "explainability_result": null,
+  "warnings": [
+    "Moderate confidence uncertainty: MODERATE confidence uncertainty \u2014 max softmax probability (79.06%) is below 85%. Interpret prediction cautiously."
+  ],
+  "limitations": [
+    "RetinaAI is an automated AI-assisted research and screening pipeline and does NOT provide a definitive clinical medical diagnosis or treatment plan.",
+    "Model confidence values and top-two probability margins represent uncalibrated softmax outputs of the neural network and do NOT signify clinical certainty or guarantee prediction correctness.",
+    "Confidence tiers (HIGH, MODERATE, LOW) use provisional validation-derived thresholds and do NOT detect all model errors or substitute for clinical oversight.",
+    "Screening outcomes must be reviewed and verified by a licensed ophthalmologist, optometrist, or qualified eye care specialist."
+  ],
+  "json_path": null,
+  "markdown_path": null,
+  "error_message": null,
+  "classification": {
+    "image_id": "0bab4b301d71",
+    "status": "SUCCESS",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence": 79.0566,
+    "class_probabilities": {
+      "Grade 0 (No DR)": 0.0,
+      "Grade 1 (Mild NPDR)": 0.001874,
+      "Grade 2 (Moderate NPDR)": 0.16479,
+      "Grade 3 (Severe NPDR)": 0.790566,
+      "Grade 4 (Proliferative DR)": 0.042769
+    },
+    "model_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+    "model_checkpoint": "checkpoints\\vit\\original\\best_model.pth",
+    "device": "cuda",
+    "quality_status": "PASS",
+    "quality_warnings": [],
+    "error_message": null,
+    "predicted_label": "Severe NPDR",
+    "confidence_score": 0.790566
+  },
+  "confidence_assessment": {
+    "image_id": "0bab4b301d71",
+    "status": "SUCCESS",
+    "predicted_grade": 3,
+    "predicted_grade_label": "Severe NPDR",
+    "confidence_score": 0.790566,
+    "second_highest_probability": 0.16479,
+    "second_highest_grade": 2,
+    "second_highest_grade_label": "Moderate NPDR",
+    "confidence_margin": 0.625776,
+    "confidence_status": "MODERATE",
+    "requires_human_review": false,
+    "review_reason": "MODERATE confidence uncertainty \u2014 max softmax probability (79.06%) is below 85%. Interpret prediction cautiously.",
+    "thresholds_used": {
+      "high_confidence_thresh": 0.85,
+      "high_margin_thresh": 0.5,
+      "low_confidence_thresh": 0.65,
+      "low_margin_thresh": 0.25
+    },
+    "error_message": null,
+    "confidence_pct": 79.0566
+  },
+  "explanation": null,
+  "screening_status": "SCREENING_COMPLETED_WITH_WARNINGS",
+  "clinical_summary": ""
+}

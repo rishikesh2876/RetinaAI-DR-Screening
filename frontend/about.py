@@ -14,12 +14,14 @@ def render_about() -> None:
     st.markdown("### 📖 About RetinaAI")
     st.markdown(
         """
-        **RetinaAI** is an agentic, explainable deep learning research framework designed to assist automated 
+        **RetinaAI** is an agentic deep learning research framework designed to assist automated 
         screening for **Diabetic Retinopathy (DR)** from digital color retinal fundus photographs.
         
-        The project addresses two fundamental bottlenecks in automated medical screening:
-        1. **Black-box opacity:** Standard convolutional and vision transformer models produce predictions without transparent visual justification. RetinaAI embeds **Attention Rollout** to trace internal self-attention across all transformer layers.
-        2. **Fragility to poor image quality:** Real-world clinic images frequently suffer from motion blur, uneven illumination, or incorrect framing. RetinaAI introduces an autonomous **Four-Agent Architecture** that filters ungradable images before inference.
+        The active screening pipeline integrates four sequential specialist agents:
+        1. **Image Quality Agent:** Evaluates technical image usability (Laplacian blur variance and mean retinal exposure) before neural network inference.
+        2. **DR Classification Agent:** Performs five-class severity grading using a fine-tuned Vision Transformer (`ViT-Tiny`).
+        3. **Confidence Agent:** Analyzes softmax probability distributions and top-two class separation margins to classify uncertainty (`HIGH`, `MODERATE`, `LOW`) and flag uncertain predictions for human review.
+        4. **Screening Report Agent:** Consolidates structured outputs into reproducible JSON and Markdown audit reports.
         """
     )
 
@@ -70,21 +72,23 @@ def render_about() -> None:
     st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
 
     # =========================================================================
-    # Section 3: Explainable AI Methodology
+    # Section 3: Confidence Assessment Methodology
     # =========================================================================
-    st.markdown("### 💡 Attention Rollout Explainability")
+    st.markdown("### 🎯 Confidence Assessment & Uncertainty Methodology")
     st.markdown(
         """
-        Conventional class activation maps (CAM / Grad-CAM) require convolutional feature maps and gradient backpropagation. 
-        Because Vision Transformers rely on multi-head self-attention mechanisms between discrete spatial tokens, 
-        RetinaAI computes **Attention Rollout** (Abnar & Zuidema, 2020):
+        Because neural network predictions can exhibit narrow margins between adjacent DR severity grades, 
+        RetinaAI includes a dedicated **Confidence Agent** directly downstream of the ViT-Tiny classifier:
         
-        1. **Attention Matrix Extraction:** Raw $197 \times 197$ self-attention matrices are captured from all 12 transformer encoder blocks during the forward pass.
-        2. **Head Averaging:** Multi-head attention tensors are averaged across the 3 attention heads.
-        3. **Identity Residual Addition:** The identity matrix $I$ is added to model residual skip connections: $A_{mod} = 0.5 \times A + 0.5 \times I$.
-        4. **Matrix Multiplication Across Layers:** Attention is propagated sequentially from the input layer to the final layer: $R_{l} = A_{mod, l} \times R_{l-1}$.
-        5. **Token Reshaping & Interpolation:** Attention from the `[CLS]` token to the 196 image patch tokens is reshaped into a $14 \times 14$ grid and bicubically interpolated to $224 \times 224$.
-        6. **JET Color Overlay:** Blended with the original retinal image at $\alpha = 0.55$ to highlight clinical regions contributing most to the classification decision.
+        1. **Top-Two Softmax Extraction:** Identifies the highest softmax probability ($p_1$) and runner-up class probability ($p_2$).
+        2. **Margin Calculation:** Computes the separation margin $m = p_1 - p_2$ between the top two grades.
+        3. **Provisional Confidence Tiers (Validation-Derived):** Evaluated on the APTOS validation split ($N=550$):
+           - **HIGH:** $p_1 \\ge 0.85$ and $m \\ge 0.50$ (meets provisional confidence and margin criteria).
+           - **LOW:** $p_1 < 0.65$ or $m < 0.25$ (elevated uncertainty; automatically sets `requires_human_review = True`).
+           - **MODERATE:** Intermediate probability or margin values (cautious interpretation advised).
+        4. **Safe Failure Fallback:** If confidence evaluation fails or encounters an invalid distribution, the agent never silently marks predictions `HIGH` and safely flags `requires_human_review = True`.
+        
+        *(Note: Offline Attention Rollout scripts and earlier XAI research outputs remain archived in the repository as standalone research components and are not executed as an active screening agent.)*
         """
     )
 
@@ -105,7 +109,8 @@ def render_about() -> None:
             </p>
             <ul style="color: #94A3B8; font-size: 0.82rem; margin: 8px 0 0 0; padding-left: 1.2rem; line-height: 1.5;">
                 <li>Predictions represent statistical model inferences derived from the APTOS 2019 dataset distribution.</li>
-                <li>Visual attention heatmaps indicate mathematical token attribution and do not certify pathological lesion boundaries.</li>
+                <li>Confidence scores are uncalibrated softmax probabilities, do not guarantee prediction correctness, and do not detect all model errors.</li>
+                <li>The Confidence Agent does not perform multi-model disagreement detection or generate clinical referral or treatment decisions.</li>
                 <li>All suspected ophthalmological conditions require comprehensive evaluation by a qualified ophthalmologist or optometrist.</li>
             </ul>
         </div>

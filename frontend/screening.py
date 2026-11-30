@@ -12,12 +12,13 @@ from frontend.components.status_badge import (
     get_grade_badge,
     get_quality_badge,
     get_workflow_status_badge,
+    get_confidence_badge,
+    get_human_review_badge,
 )
 from frontend.components.visualizations import (
     render_image_preview_box,
     render_probability_bars,
     render_workflow_pipeline_stepper,
-    render_tri_panel_explanation,
     render_screening_summary_dashboard,
 )
 from src.schemas.agent_schemas import (
@@ -25,7 +26,8 @@ from src.schemas.agent_schemas import (
     WorkflowStatus,
     OverallQualityStatus,
     ClassificationStatus,
-    ExplanationStatus,
+    ConfidenceExecutionStatus,
+    ConfidenceStatus,
 )
 
 
@@ -38,25 +40,23 @@ def _get_production_workflow_controller() -> Any:
     """
     base_dir = Path("outputs/agentic/dashboard_screenings")
     reports_dir = base_dir / "screening_reports"
-    xai_dir = base_dir / "explanations"
     reports_dir.mkdir(parents=True, exist_ok=True)
-    xai_dir.mkdir(parents=True, exist_ok=True)
 
     from src.agents.image_quality_agent import ImageQualityAgent
     from src.agents.classification_agent import DRClassificationAgent
-    from src.agents.explainability_agent import ExplainabilityAgent
+    from src.agents.confidence_agent import ConfidenceAgent
     from src.agents.screening_report_agent import ScreeningReportAgent
     from src.orchestration.workflow_controller import WorkflowController
 
     q_agent = ImageQualityAgent()
     c_agent = DRClassificationAgent()
-    x_agent = ExplainabilityAgent(output_dir=xai_dir)
+    conf_agent = ConfidenceAgent()
     r_agent = ScreeningReportAgent(output_dir=reports_dir)
 
     return WorkflowController(
         quality_agent=q_agent,
         classification_agent=c_agent,
-        explainability_agent=x_agent,
+        confidence_agent=conf_agent,
         screening_report_agent=r_agent,
         output_dir=reports_dir,
     )
@@ -201,7 +201,7 @@ def render_screening(controller: Optional[Any] = None) -> None:
             raw_id = patient_id.strip() if patient_id and patient_id.strip() else Path(uploaded_file.name).stem
             clean_id = "".join(c if c.isalnum() or c in "._-" else "_" for c in raw_id)
 
-            with st.spinner("Executing Multi-Agent Screening Workflow (Quality ➔ ViT ➔ Rollout ➔ Report)..."):
+            with st.spinner("Executing Multi-Agent Screening Workflow (Quality ➔ ViT Classification ➔ Confidence ➔ Report)..."):
                 ctrl = get_workflow_controller(controller)
                 result: WorkflowResult = ctrl.run_screening(
                     image_input=uploaded_pil_image,
@@ -407,52 +407,128 @@ def render_screening(controller: Optional[Any] = None) -> None:
     st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
 
     # -------------------------------------------------------------------------
-    # 4.5 Stage 3: Explainability Agent (Attention Rollout)
+    # 4.5 Stage 3: Confidence Agent (Uncertainty & Human Review Gate)
     # -------------------------------------------------------------------------
-    xr = result.explanation_report
-    st.markdown("#### 3. Explainable AI (Attention Rollout)")
+    cf = getattr(result, "confidence_report", None)
+    st.markdown("#### 3. Confidence Assessment & Human Review Gate")
 
-    if xr is not None and xr.status == ExplanationStatus.SUCCESS.value:
-        render_tri_panel_explanation(
-            original_image=active_image,
-            heatmap_path=xr.heatmap_path,
-            overlay_path=xr.overlay_path,
+    if cf is not None and cf.status == ConfidenceExecutionStatus.SUCCESS.value:
+        cf_col1, cf_col2, cf_col3, cf_col4 = st.columns(4)
+        max_p_str = f"{cf.confidence_score * 100:.2f}%" if cf.confidence_score is not None else "N/A"
+        sec_p_str = f"{cf.second_highest_probability * 100:.2f}%" if cf.second_highest_probability is not None else "N/A"
+        margin_str = f"{cf.confidence_margin * 100:.2f}%" if cf.confidence_margin is not None else "N/A"
+        runner_up_str = (
+            f"Grade {cf.second_highest_grade} ({cf.second_highest_grade_label})"
+            if cf.second_highest_grade is not None
+            else "Runner-Up Class"
         )
-        
-        if xr.top_attended_regions:
-            with st.expander("📍 Top Attended Retinal Regions (Grid Coordinates)", expanded=False):
-                st.json(xr.top_attended_regions)
+
+        with cf_col1:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.9rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">Max Softmax Confidence</div>
+                    <div style="font-size: 1.35rem; font-weight: 700; color: #38BDF8; font-family: monospace; margin: 4px 0;">{max_p_str}</div>
+                    <div style="font-size: 0.75rem; color: #94A3B8;">Predicted Grade {cf.predicted_grade}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with cf_col2:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.9rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">2nd Highest Probability</div>
+                    <div style="font-size: 1.35rem; font-weight: 700; color: #CBD5E1; font-family: monospace; margin: 4px 0;">{sec_p_str}</div>
+                    <div style="font-size: 0.75rem; color: #94A3B8;">{runner_up_str}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with cf_col3:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.9rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">Top-Two Margin</div>
+                    <div style="font-size: 1.35rem; font-weight: 700; color: #2DD4BF; font-family: monospace; margin: 4px 0;">{margin_str}</div>
+                    <div style="font-size: 0.75rem; color: #94A3B8;">p₁ − p₂ separation</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with cf_col4:
+            st.markdown(
+                f"""
+                <div style="background-color: #1E293B; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.9rem; height: 100%;">
+                    <div style="font-size: 0.72rem; color: #94A3B8; text-transform: uppercase;">Confidence &amp; Review</div>
+                    <div style="margin: 6px 0;">{get_confidence_badge(cf.confidence_status)}</div>
+                    <div style="margin-top: 6px;">{get_human_review_badge(cf.requires_human_review)}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        if cf.requires_human_review:
+            st.markdown(
+                f"""
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 0.85rem;">
+                    <strong style="color: #EF4444; font-size: 0.88rem;">⚠️ Human Review Required ({cf.confidence_status} Confidence):</strong>
+                    <p style="margin: 4px 0 0 0; color: #FECACA; font-size: 0.83rem;">{cf.review_reason or 'Uncertain prediction flagged for specialist review.'}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        elif cf.confidence_status == ConfidenceStatus.MODERATE.value:
+            st.markdown(
+                f"""
+                <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #F59E0B; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 0.85rem;">
+                    <strong style="color: #F59E0B; font-size: 0.88rem;">⚠️ Moderate Confidence Uncertainty:</strong>
+                    <p style="margin: 4px 0 0 0; color: #FDE68A; font-size: 0.83rem;">{cf.review_reason or 'Interpret prediction cautiously.'}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown(
+                f"""
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 0.8rem 1rem; margin-top: 0.85rem;">
+                    <strong style="color: #10B981; font-size: 0.85rem;">✅ Provisional High Confidence Criteria Met:</strong>
+                    <p style="margin: 4px 0 0 0; color: #CBD5E1; font-size: 0.82rem;">{cf.review_reason or 'Meets confidence and margin criteria.'}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
         st.markdown(
             """
-            <div style="background: rgba(56, 189, 248, 0.06); border-left: 3px solid #38BDF8; border-radius: 6px; padding: 0.7rem 0.9rem; margin-top: 0.85rem; font-size: 0.8rem; color: #CBD5E1; line-height: 1.45;">
-                <strong style="color: #38BDF8;">ℹ️ Explainability Limitation:</strong> Attention Rollout visualizes model attention patterns. It does not prove causal reasoning or clinically validated lesion localization.
+            <div style="background: rgba(56, 189, 248, 0.06); border-left: 3px solid #38BDF8; border-radius: 6px; padding: 0.7rem 0.9rem; margin-top: 0.75rem; font-size: 0.8rem; color: #CBD5E1; line-height: 1.45;">
+                <strong style="color: #38BDF8;">ℹ️ Confidence Limitation:</strong> Softmax probabilities and top-two margins are uncalibrated model outputs using provisional validation thresholds. They do not guarantee prediction correctness, detect all errors, or generate clinical referral decisions.
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    elif xr is not None and xr.status == ExplanationStatus.BLOCKED_BY_CLASSIFICATION.value:
+    elif cf is not None and cf.status == ConfidenceExecutionStatus.BLOCKED_BY_CLASSIFICATION.value:
         st.markdown(
             """
             <div style="background-color: #1E293B; border: 1px dashed rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 1rem 1.2rem; color: #94A3B8; font-size: 0.88rem;">
-                <span>ℹ️ Attention Rollout Skipped:</span>
-                Explainability generation was blocked because upstream classification was not performed or rejected.
+                <span>ℹ️ Confidence Evaluation Skipped:</span>
+                Confidence assessment was blocked because upstream DR classification did not succeed or was rejected.
             </div>
             """,
             unsafe_allow_html=True,
         )
-    elif xr is not None and xr.status == ExplanationStatus.FAILED_EXPLANATION.value:
+    elif cf is not None and cf.status == ConfidenceExecutionStatus.FAILED_CONFIDENCE.value:
         st.markdown(
             f"""
             <div style="background-color: #1E293B; border: 1px solid #F59E0B; border-radius: 10px; padding: 1rem 1.2rem; color: #FCD34D; font-size: 0.88rem;">
-                <strong>⚠️ Attention Rollout Unavailable:</strong> {xr.error_message or 'Explainability computation failed'}
+                <strong>⚠️ Confidence Assessment Unavailable (Human Review Required):</strong> {cf.error_message or 'Confidence computation failed safely without assigning HIGH status.'}
             </div>
             """,
             unsafe_allow_html=True,
         )
     else:
-        st.info("Explainability visualization was not generated for this image.")
+        st.info("Confidence assessment was not executed for this image.")
 
     st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
 
