@@ -29,7 +29,6 @@ def render_header(subtitle: str = "Agentic AI-Assisted Diabetic Retinopathy Scre
                     </span>
                 </div>
             </div>
-            
             <div style="margin-top: 1rem; padding: 0.75rem 1rem; background-color: rgba(30, 41, 59, 0.7); border-left: 4px solid #38BDF8; border-radius: 6px; color: #CBD5E1; font-size: 0.85rem; line-height: 1.45;">
                 <strong style="color: #38BDF8;">Medical Research Disclaimer:</strong> 
                 RetinaAI is a research prototype designed to assist diabetic retinopathy screening. Its outputs are not a substitute for professional ophthalmological diagnosis.
